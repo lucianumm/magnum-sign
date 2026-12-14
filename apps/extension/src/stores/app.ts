@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { readPreference } from '../services/platform'
 import {
   defaultView,
   initial,
@@ -41,7 +42,7 @@ export const useApp = create<State>(() => ({
 }))
 export const patch = useApp.setState
 export async function loadSettings() {
-  const parsed = settings.safeParse((await chrome.storage.local.get('settings')).settings)
+  const parsed = settings.safeParse(await readPreference('settings'))
   if (parsed.success) patch({ settings: parsed.data })
 }
 export function choose(certs: Certificate[], selection: string, preferred: string) {

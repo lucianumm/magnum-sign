@@ -6,7 +6,7 @@
   "homepage_url": "https://github.com/lucianumm/magnum-sign",
   "version": "0.2.0",
   "minimum_chrome_version": "140",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxXNpOtK+ZMtZktFkzFPD+pozDZU+WCru9aTyJUSVrGuZPzE0BcwfJNp/ONg1rIjdMR6xfkI8smDFXmOj3ZwAIRk+XZVwdUiKwxho1T9vbQBasCVkHE8FKr7Lu4D9ZsVmFHQdwiz2Oblcvcftr0zPiBB5j0sZ/8V4rb9jQO/xHLtarbLPefAbdJc3MbfzgGUgX8G7id3OBWdLvrgnWyzEQJO09UDdZYqsY/RnudQ647HPIyBQ88JzNECNujM7YsClOljcVYb/zvEW9QcaSxUghV41el8iLIYXvzfiWWH8ts7ioYKZTtmYJdC23F/MsgkGnZ3esIdwLsaBQrCZD/hXswIDAQAB",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1oLq7HfmY5kYadOAHH9xQF807LQQrPRl5VOJoueDf9tX2zHxz0Qdp8co/s8nKzrOMMXJnNGolEitTwO11aBFY98mTcIFCiasQs/IRG8QaWbWZc0QMkNsWk3pX4HPV50RruPiYHBxkS5ENSaOJxSU7k4JdBIYijnW7W/QVfPbpogEK8IImygyCGuCQ0m18YuMQxKiJMRmbEyOnzML2LwobJfYNNU4+2atliQQHUnR3koXfB5QlGegx2IMnkwmQDWcMQ1o0vX4jO8HBB2M1zVB85f+zW3Q5YwFyeY+TWG3gCMZpcuyngNpauUVFVZZ9OSEWhqEdHLw7kzc6UTiUQXbiwIDAQAB",
   "icons": {
     "16": "icons/16.png",
     "32": "icons/32.png",

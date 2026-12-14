@@ -1,10 +1,18 @@
 # Privacidade do Magnum Sign
 
-A Lumen Axis é responsável pela distribuição do Magnum Sign. Esta política abrange a extensão para Google Chrome e o Core para Windows. Atualização de 14 de dezembro de 2026.
+A Lumen Axis é responsável pela distribuição do Magnum Sign. Esta política abrange o aplicativo Desktop, a extensão para Google Chrome e o Core para Windows. Atualização de 14 de dezembro de 2026.
 
 O Magnum Sign processa documentos para visualização, assinatura e conferência no computador. Não há conta, análise de uso, envio automático de PDFs, cópia em nuvem ou armazenamento de PIN e chaves privadas pelo produto.
 
-## Dados tratados
+## Aplicativo Desktop
+
+O Desktop usa o editor incluído no aplicativo e o Microsoft Edge WebView2 para exibi-lo. O programa mantém o PDF aberto e a cópia assinada em memória durante a sessão da janela. Ao fechar a janela, a sessão termina. Somente uma ação de salvamento cria a cópia do PDF escolhida pelo usuário. O Desktop não consulta abas do navegador.
+
+O perfil do WebView2 fica em `%LOCALAPPDATA%\Lumen Axis\Magnum Sign Desktop\Perfil`. As configurações e, por opção, até 100 registros de operações ficam no armazenamento local desse perfil. O histórico contém nome do arquivo, data, oito dígitos finais do identificador e resultado. Para removê-lo, use **Configurações → Histórico local**. Para excluir todo o perfil, feche o aplicativo e remova essa pasta. Desinstalar o MSI pode preservar o perfil. Os arquivos que você salvou permanecem no destino escolhido.
+
+As regras sobre o certificado público no PDF, consultas às autoridades, carimbo de tempo, links externos e doação aplicam-se às duas edições.
+
+## Dados tratados na extensão
 
 - A extensão consulta certificados públicos e dados do Windows, inclusive nomes, emissores, identificadores e validade. O Core aciona o provedor da chave instalada. O PIN pertence ao fluxo de autenticação do dispositivo.
 - O PDF assinado contém certificado público e evidências de assinatura. Destinatários podem extrair dados pessoais do certificado mesmo se o CPF ou CNPJ tiver sido mascarado ou omitido no selo.

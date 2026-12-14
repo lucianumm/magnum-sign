@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { coreVersion, desktop, openPort, type Port } from './platform'
 import {
   certificate,
   prepared,
@@ -53,7 +54,7 @@ export function assertRelease(input: Uint8Array, info: Prepared, details: Result
       throw new HostError('A revisão original do PDF não foi preservada.', 'INTEGRITY')
 }
 export class Native {
-  private port: chrome.runtime.Port
+  private port: Port
   private pending?: {
     id: string
     resolve: (v: unknown) => void
@@ -66,15 +67,15 @@ export class Native {
   private step = 0
   constructor() {
     try {
-      this.port = chrome.runtime.connectNative('com.magnum.sign')
+      this.port = openPort()
     } catch {
       throw new HostError(
-        'O Chrome impediu a conexão com o componente de assinatura. Verifique a instalação.',
+        'Não foi possível iniciar o componente de assinatura. Verifique a instalação.',
         'DISCONNECTED',
       )
     }
     this.port.onDisconnect.addListener(() => {
-      const msg = chrome.runtime.lastError?.message || ''
+      const msg = desktop ? '' : chrome.runtime.lastError?.message || ''
       if (this.closed) return
       const missing = /not found|not registered|host is not installed/i.test(msg)
       const error = new HostError(
@@ -160,8 +161,8 @@ export class Native {
       z.object({ version: z.string(), protocolVersion: z.literal(1) }),
       15000,
     )
-    if (v.version !== chrome.runtime.getManifest().version)
-      throw new HostError('Atualize o Magnum Sign Core e a extensão para a mesma versão.', 'VERSION')
+    if (v.version !== coreVersion())
+      throw new HostError(desktop ? 'Repare a instalação do Magnum Sign Desktop.' : 'Atualize o Magnum Sign Core e a extensão para a mesma versão.', 'VERSION')
     return v.version
   }
   list() {

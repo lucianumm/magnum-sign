@@ -74,7 +74,7 @@ export function usePdf(bytes: Uint8Array, readOnly: boolean, onError: Failure) {
       enableXfa: false, stopAtErrors: true, verbosity: 0,
       maxImageSize: 24_000_000, canvasMaxAreaInBytes: 48 * 1024 ** 2,
     }) } catch {
-      fail('Não foi possível iniciar o leitor local de PDF. Verifique a instalação da extensão.')
+      fail('Não foi possível iniciar o leitor local de PDF. Verifique a instalação do Magnum Sign.')
       return
     }
     reader.current = task

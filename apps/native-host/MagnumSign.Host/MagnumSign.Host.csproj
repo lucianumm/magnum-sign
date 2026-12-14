@@ -15,5 +15,6 @@
  <ProjectReference Include="../MagnumSign.Security/MagnumSign.Security.csproj"/>
  <ProjectReference Include="../MagnumSign.Validation/MagnumSign.Validation.csproj"/>
  <InternalsVisibleTo Include="MagnumSign.Protocol.Tests"/>
+ <InternalsVisibleTo Include="MagnumSign.Desktop"/>
 </ItemGroup>
 </Project>

@@ -10,6 +10,7 @@ import {
   type ViewState,
 } from '../types'
 import { digest } from './native'
+import { desktop } from './platform'
 const token = z.object({
   id: z.string().uuid(),
   key: z.string().length(64),
@@ -29,11 +30,20 @@ const conflict = () =>
   new Error(
     'O documento desta janela não corresponde à sessão atual. Feche a janela e reabra a extensão.',
   )
-// The key exists only in chrome.storage.session. IndexedDB holds one encrypted blob.
+// O Desktop usa uma única janela e mantém a sessão apenas em memória.
+let memoryDraft: Draft | undefined, memoryBlob: ArrayBuffer | undefined, expiration: number
+async function writeDraft(draft: Draft) {
+  if (desktop) memoryDraft = draft
+  else await chrome.storage.session.set({ draft })
+}
 function transfer(
   mode: 'read' | 'write' | 'clear',
   blob?: ArrayBuffer,
 ): Promise<ArrayBuffer | undefined> {
+  if (desktop) {
+    if (mode !== 'read') memoryBlob = blob
+    return Promise.resolve(memoryBlob)
+  }
   return new Promise((resolve, reject) => {
     const db = indexedDB.open('magnum-local', 1)
     db.onupgradeneeded = () => db.result.createObjectStore('current')
@@ -55,13 +65,16 @@ function transfer(
 }
 const locked = <T>(fn: () => Promise<T>) => navigator.locks.request('magnum-vault', fn)
 async function read() {
+  if (desktop) return memoryDraft
   return token.safeParse((await chrome.storage.session.get('draft')).draft).data
 }
 async function erase() {
-  await chrome.storage.session.remove('draft')
+  if (desktop) memoryDraft = undefined
+  else await chrome.storage.session.remove('draft')
   currentId = undefined
   await transfer('clear')
-  await chrome.alarms.clear('expire')
+  if (desktop) clearTimeout(expiration)
+  else await chrome.alarms.clear('expire')
 }
 export const forget = () =>
   locked(async () => {
@@ -103,9 +116,12 @@ async function save(
     result,
     uncertain,
   }
-  await chrome.storage.session.set({ draft })
+  await writeDraft(draft)
   currentId = id
-  await chrome.alarms.create('expire', { when: expires })
+  if (desktop) {
+    clearTimeout(expiration)
+    expiration = window.setTimeout(() => void expire(), expires - Date.now() + 1)
+  } else await chrome.alarms.create('expire', { when: expires })
 }
 export const put = (file: LocalFile, selected: string, pos: Position | null, result?: Results) =>
   locked(async () => {
@@ -119,7 +135,7 @@ export const amend = (data: Edits) =>
     const draft = await read()
     if (!draft || draft.expires <= Date.now() || draft.uncertain || draft.result) return
     if (draft.id !== currentId) throw conflict()
-    await chrome.storage.session.set({ draft: { ...draft, ...data } })
+    await writeDraft({ ...draft, ...data })
   })
 // Flush any selections made just before the popup loses focus. A stale
 // popup must not be able to alter another window's in-progress signature.
@@ -139,7 +155,7 @@ export const checkpoint = (state: {
     if (!draft || draft.expires < Date.now() + 5 * 60 * 1000) {
       await save(file, selected, pos, view, result, uncertain)
     } else if (!result && !uncertain) {
-      await chrome.storage.session.set({ draft: { ...draft, selected, pos, view } })
+      await writeDraft({ ...draft, selected, pos, view })
     }
   })
 // Only one client can transition this draft to "awaiting an outcome".
@@ -154,7 +170,7 @@ export const setPending = (pending: boolean) =>
       draft.uncertain === pending
     )
       throw conflict()
-    await chrome.storage.session.set({ draft: { ...draft, uncertain: pending } })
+    await writeDraft({ ...draft, uncertain: pending })
   })
 export const recover = () =>
   locked(async () => {

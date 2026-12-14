@@ -1,0 +1,29 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Magnum Sign Desktop" Manufacturer="Lumen Axis" Version="$(var.DesktopVersion)"
+           Language="1046" Codepage="1252" Scope="perUser" InstallerVersion="500"
+           UpgradeCode="F6F9F45E-F326-419F-A407-2434C1B39A12">
+    <SummaryInformation Description="Magnum Sign Desktop | Assinador de PDFs para Windows x64" />
+    <MajorUpgrade DowngradeErrorMessage="Uma versão mais recente do Magnum Sign Desktop já está instalada." Schedule="afterInstallInitialize" />
+    <Icon Id="Magnum.ico" SourceFile="assets/magnum-sign.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Magnum.ico" />
+    <Property Id="ARPCOMMENTS" Value="Editor e assinador local de PDFs com certificados do Windows." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Launch Condition="Installed OR (VersionNT64 &gt;= 603)" Message="Use o Windows 10 ou 11 de 64 bits." />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="DESKTOPAPP" Name="Magnum Sign Desktop">
+        <?include DesktopFiles.wxi?>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenu" Guid="B3415F64-7DD3-45B6-972D-B93FA126A388" Bitness="always64">
+        <Shortcut Id="LaunchMagnum" Name="Magnum Sign Desktop" WorkingDirectory="DESKTOPAPP"
+                  Target="[DESKTOPAPP]MagnumSign.Desktop.exe" Icon="Magnum.ico" Description="Assinar e conferir PDFs" />
+        <RegistryValue Root="HKCU" Key="Software\Lumen Axis\Magnum Sign Desktop" Name="Shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <Feature Id="Desktop" Title="Magnum Sign Desktop" Level="1">
+      <ComponentRef Id="StartMenu" />
+      <?include DesktopRefs.wxi?>
+    </Feature>
+  </Package>
+</Wix>

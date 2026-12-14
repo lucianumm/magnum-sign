@@ -1,6 +1,8 @@
 # Licenças do Magnum Sign
 
-A Lumen Axis distribui o código original do Magnum Sign sob a GNU Affero General Public License, versão 3 (AGPL-3.0-only), sem garantia. O código-fonte correspondente, scripts de compilação e instruções estão em https://github.com/lucianumm/magnum-sign . Selecione a etiqueta v0.2.0 para esta edição. A licença completa acompanha o produto. As licenças de componentes independentes continuam vigentes.
+A Lumen Axis distribui o código original do Magnum Sign sob a GNU Affero General Public License, versão 3 (AGPL-3.0-only), sem garantia. O [código da edição Desktop 0.3.0 e do Core 0.2.0 da loja](https://github.com/lucianumm/magnum-sign/tree/v0.3.0) inclui os scripts de compilação e as instruções. A edição experimental anterior para o Chrome permanece em v0.2.0. A licença completa acompanha o produto. As licenças de componentes independentes continuam vigentes.
+
+O Desktop utiliza Windows Forms e o SDK Microsoft.Web.WebView2. O instalador inclui os avisos e termos de redistribuição dos componentes. O Microsoft Edge WebView2 Runtime é um componente separado do Windows, sujeito aos termos do fornecedor.
 
 O Core usa iText .NET Community e seu adaptador Bouncy Castle, ambos na versão 9.8.1.1. Preserve os avisos de licença, copyright e a informação de produtor do iText no PDF. Ao modificar e distribuir o software, ofereça o código-fonte correspondente nos termos da AGPLv3.
 

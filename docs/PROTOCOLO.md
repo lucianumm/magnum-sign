@@ -1,13 +1,15 @@
 # Protocolo Native Messaging v1
 
-O Core atende apenas a extensão autorizada. O processo começa sob demanda, recebe mensagens por entrada padrão e responde pela saída padrão. Não há servidor HTTP. O certificado público e o PDF circulam localmente. A chave privada e o PIN nunca fazem parte do protocolo.
+No Chrome, o Core atende apenas a extensão autorizada. O processo começa sob demanda, recebe mensagens por entrada padrão e responde pela saída padrão. Não há servidor HTTP. O certificado público e o PDF circulam localmente. A chave privada e o PIN nunca fazem parte do protocolo.
+
+No Desktop, o WebView2 carrega o editor dos recursos incorporados. O canal aceita mensagens apenas do documento principal local e as encaminha para o mesmo despachante e a mesma classe `Protocol` no processo da janela. Cada canal tem uma sessão independente. O Desktop exige autorização no Windows e mantém em memória a cópia verificada pelo Core até o descarte. Para salvar, o editor informa o resumo da cópia e sugere um nome. O usuário escolhe o destino no diálogo nativo. A gravação usa criação exclusiva de arquivo.
 
 ## Instalação e identidade
 
-| Item | Valor da compilação de desenvolvimento |
+| Item | Valor da compilação vinculada à Chrome Web Store |
 |---|---|
 | Host | `com.magnum.sign` |
-| Origem única | `chrome-extension://hjiancocgeeaojdejlandaaddpbppdmh/` |
+| Origem única | `chrome-extension://dkjhpbkpaheohnigmlkplbbgdpcjjamh/` |
 | Manifesto | `installer/com.magnum.sign.json`, instalado ao lado de `MagnumSign.Host.exe` |
 | Registro por usuário | `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.magnum.sign`, valor padrão com o caminho absoluto do manifesto |
 | Cliente | `apps/extension/src/services/native.ts` e validadores em `apps/extension/src/types/index.ts` |

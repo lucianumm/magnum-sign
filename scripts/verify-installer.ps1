@@ -16,7 +16,10 @@ try {
     dotnet tool run wix -- msi validate $msiPath *> "$folder/ice.log"
     if ($LASTEXITCODE -ne 0) { throw 'Validação ICE falhou' }
     $warnings = @(Get-Content "$folder/ice.log" | Where-Object { $_ -match 'warning WIX' })
-    $other = @($warnings | Where-Object {$_ -notmatch 'ICE91:'})
+    # A primeira edição da loja migra o Core de desenvolvimento sem alterar
+    # a versão exigida pelo pacote 0.2.0 que foi enviado ao Chrome.
+    $migration = @($warnings | Where-Object {$_ -match 'ICE61:.*\(0\.2\.0 0\.2\.0\)\s*$'})
+    $other = @($warnings | Where-Object {$_ -notmatch 'ICE91:' -and $_ -notin $migration})
     if ($other.Count -gt 0) { throw "Há outros avisos em $folder/ice.log" }
     dotnet tool run wix -- msi decompile $msiPath -o "$folder/product.wxs" -x "$folder/payload"
     if ($LASTEXITCODE -ne 0) { throw 'Não foi possível recuperar o conteúdo do MSI' }
@@ -25,6 +28,9 @@ try {
     $dir = $pkg.StandardDirectory.Directory
     $registry = @($dir.Component.RegistryValue)
     $manifest = Get-Content 'apps/extension/public/manifest.json' -Raw | ConvertFrom-Json
+    if ($migration.Count -and ($migration.Count -ne 1 -or $pkg.Version -ne '0.2.0' -or $pkg.MajorUpgrade.AllowSameVersionUpgrades -ne 'yes')) {
+        throw 'Migração de edição inesperada no MSI.'
+    }
     if ($pkg.Scope -ne 'perUser' -or $pkg.Version -ne $manifest.version -or $pkg.StandardDirectory.Id -ne 'LocalAppDataFolder' -or
         $dir.Name -ne 'Magnum Sign Core' -or $dir.Component.Bitness -ne 'always64' -or
         $pkg.UpgradeCode -ne '{44F75985-F986-408B-B6A7-194498C4CC77}' -or !$pkg.MajorUpgrade -or !$dir.Component.RemoveFolder) {
@@ -51,8 +57,8 @@ try {
         $native.path -cne 'MagnumSign.Host.exe' -or $native.allowed_origins.Count -ne 1 -or
         $native.allowed_origins[0] -cne "chrome-extension://$id/") {throw 'Manifesto nativo inválido'}
     $summary = [ordered]@{version=$pkg.Version; fileCount=$files.Count; sha256=(Get-FileHash -LiteralPath $msiPath).Hash;
-        origin=$native.allowed_origins[0]; scope=$pkg.Scope; ice91=$warnings.Count; otherWarnings=$other.Count;
+        origin=$native.allowed_origins[0]; scope=$pkg.Scope; ice91=($warnings.Count - $migration.Count); ice61=$migration.Count; otherWarnings=$other.Count;
         payloadMatches=$true; installedByThisCheck=$false}
     $summary | ConvertTo-Json | Set-Content "$folder/inspecao.json" -Encoding utf8
-    Write-Host "MSI $($pkg.Version) verificado. $($files.Count) arquivos idênticos, registro HKCU, origem $id. $($warnings.Count) avisos ICE91 de escopo por usuário."
+    Write-Host "MSI $($pkg.Version) verificado. $($files.Count) arquivos idênticos, registro HKCU, origem $id. ICE91 de escopo por usuário $($summary.ice91). ICE61 de migração $($summary.ice61)."
 } finally { Pop-Location }

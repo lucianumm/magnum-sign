@@ -6,6 +6,7 @@
   "scripts": {
     "icons": "node tools/icons.mjs",
     "build": "npm run icons && tsc --noEmit && vite build",
+    "build:desktop": "tsc --noEmit && vite build --mode desktop",
     "test": "vitest run",
     "e2e": "node e2e/chrome.mjs",
     "test:flow": "node e2e/fluxo.mjs",

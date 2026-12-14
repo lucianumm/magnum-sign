@@ -18,7 +18,7 @@ namespace MagnumSign.Host
 {
     internal static class FrameHandler
     {
-        private const string Origin = "chrome-extension://hjiancocgeeaojdejlandaaddpbppdmh/";
+        private const string Origin = "chrome-extension://dkjhpbkpaheohnigmlkplbbgdpcjjamh/";
         private const string ParentArgument = "--parent-window=";
 
         private static bool Authorized(string[] arguments)
@@ -65,7 +65,7 @@ namespace MagnumSign.Host
             catch (IOException) { return 0; }
         }
 
-        private static byte[] Dispatch(Protocol protocol, byte[] bytes)
+        internal static byte[] Dispatch(Protocol protocol, byte[] bytes)
         {
             Guid? requestId = null;
             byte[] Reply(object? data, SignException? error = null) =>

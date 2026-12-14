@@ -1,7 +1,11 @@
 MAGNUM SIGN  |  ASSINADOR DIGITAL
 Segurança, autenticidade e precisão.
 
-Versão 0.2.0 de avaliação para Windows x64 e Google Chrome
+Extensão 0.2.0 para avaliação com Google Chrome no Windows x64
+
+Para usar o aplicativo independente sem extensão, baixe o MSI do Magnum Sign Desktop em
+https://github.com/lucianumm/magnum-sign/releases/tag/v0.3.0
+As etapas abaixo são para o pacote manual do Chrome.
 
 COMO COMEÇAR
 
@@ -21,7 +25,7 @@ Depois de assinar, “Salvar e adicionar outra assinatura” permite continuar n
 MANUTENÇÃO
 
 O MSI instala por usuário em %LOCALAPPDATA%\Magnum Sign Core.
-A identificação de desenvolvimento da extensão é hjiancocgeeaojdejlandaaddpbppdmh.
+A identificação da extensão da Chrome Web Store é dkjhpbkpaheohnigmlkplbbgdpcjjamh.
 Em Aplicativos instalados do Windows, procure Magnum Sign Core para remover o componente.
 Para excluir também a extensão e seus dados locais, remova-a no Chrome.
 

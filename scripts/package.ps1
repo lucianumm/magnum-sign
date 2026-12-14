@@ -19,29 +19,7 @@ $id = -join ([Convert]::ToHexString($hashed)[0..31] | ForEach-Object { [char](97
 if ($origin.Count -ne 1 -or $origin[0] -ne "chrome-extension://$id/" -or !(Select-String -SimpleMatch $origin[0] apps/native-host/MagnumSign.Host/Program.cs -Quiet)) { throw "O ID da extensão não confere com o host" }
 if (!(Test-Path -LiteralPath "$core/MagnumSign.Host.exe") -or !(Test-Path -LiteralPath "$core/coreclr.dll")) { throw 'Publicação autocontida ausente' }
 Copy-Item installer/com.magnum.sign.json $core
-Copy-Item docs/LICENCAS.md "$core/LICENCAS.txt"
-Copy-Item LICENSE "$core/AGPL-3.0.txt"
-Copy-Item NOTICE "$core/Magnum-Sign-NOTICE.txt"
-Copy-Item assets/Inter-OFL.txt $core
-$nuget=(Get-Content 'apps/native-host/MagnumSign.Host/obj/project.assets.json' -Raw | ConvertFrom-Json -AsHashtable).packageFolders.Keys | Select-Object -First 1
-$rootPackages = Get-Content 'apps/native-host/MagnumSign.Host/packages.lock.json' -Raw | ConvertFrom-Json -AsHashtable
-$packages=$rootPackages.dependencies.Values | Select-Object -First 1
-$names = @()
-foreach($pkg in $packages.Keys){
-    $version=$packages[$pkg].resolved
-    if(!$version){continue}
-    $names += "$pkg $version"
-    $loc=Join-Path $nuget "$pkg/$version"
-    if(Test-Path -LiteralPath $loc){
-        Get-ChildItem -LiteralPath $loc -File | Where-Object Name -Match '^(license|notice|gnu-agpl|third-party)' | ForEach-Object {
-            Copy-Item -LiteralPath $_.FullName -Destination "$core/$pkg-$($_.Name)"
-        }
-    }
-}
-$names | Set-Content "$core/DEPENDENCIAS.txt"
-$runtime=(Get-Content "$core/MagnumSign.Host.runtimeconfig.json" -Raw|ConvertFrom-Json).runtimeOptions.includedFrameworks[0].version
-Copy-Item "$nuget/microsoft.netcore.app.runtime.win-x64/$runtime/LICENSE.TXT" "$core/DOTNET-LICENSE.txt"
-Copy-Item "$nuget/microsoft.netcore.app.runtime.win-x64/$runtime/THIRD-PARTY-NOTICES.TXT" "$core/DOTNET-NOTICES.txt"
+& "$PSScriptRoot/notices.ps1" -core $core -project apps/native-host/MagnumSign.Host -assembly MagnumSign.Host
 if(Get-ChildItem -LiteralPath $core -Directory){throw 'Subpastas inesperadas na publicação do Core.'}
 $include=@('<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">')
 foreach($file in (Get-ChildItem -LiteralPath $core -File | Sort-Object Name)){

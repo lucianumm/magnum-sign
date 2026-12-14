@@ -203,6 +203,12 @@ header .icon:hover:not(:disabled) {
   flex: 1;
   min-height: 0;
 }
+.desktop .home { max-width: 660px; padding: clamp(16px, 5vh, 46px) 24px; gap: 25px; }
+.desktop .drop { max-height: 425px; margin-block: auto 0; }
+.desktop .paperArt { width: 208px; height: 118px; }
+.desktop .certSection { margin-bottom: auto; }
+.desktop .drop h2 { font-size: 26px; }
+.desktop .finishBody { margin-top: clamp(0px, 4vh, 40px); }
 .compact:has(.alert) .paperArt { display:none; }
 .compact:has(.alert) .drop { min-height: 165px; }
 .home {

@@ -188,6 +188,13 @@ internal sealed class Protocol(ICredentials credentials, IConsent consent, TimeP
         finally { gate.ReleaseMutex(); }
     }
 
+    // A janela pode salvar outra cópia após encerrar o canal de assinatura.
+    internal byte[] CopyVerifiedResult()
+    {
+        Need(Status == "verified" && result != null);
+        return result!.ToArray();
+    }
+
     public void Dispose()
     {
         if (original != null) CryptographicOperations.ZeroMemory(original);

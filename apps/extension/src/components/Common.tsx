@@ -1,6 +1,7 @@
 import { X, ShieldCheck, ShieldAlert, RefreshCw, ChevronDown, Fingerprint, ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useApp } from '../stores/app'
+import { desktop } from '../services/platform'
 import type { Certificate, Results } from '../types'
 export const date = (s: string) => new Date(s).toLocaleDateString('pt-BR')
 export const chain = {
@@ -197,6 +198,11 @@ export function CertArea({
             <p role="status">
               {link === 'checking' ? 'Verificando o Magnum Sign Core…' : 'Detectando certificados…'}
             </p>
+          ) : link !== 'ready' && desktop ? (
+            <>
+              <strong>O componente integrado não respondeu</strong>
+              <p>Atualize a lista ou repare o Magnum Sign Desktop nos aplicativos do Windows.</p>
+            </>
           ) : link !== 'ready' ? (
             <>
               <strong>

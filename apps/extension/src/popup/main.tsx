@@ -27,6 +27,7 @@ import {
 import { useApp, loadSettings, patch } from '../stores/app'
 import { put, amend, recover, forget, checkpoint } from '../services/vault'
 import { Native } from '../services/native'
+import { desktop, coreVersion, discardResult, saveVerified } from '../services/platform'
 import { safeName, validPdf, currentPdf, LIMIT, download } from '../utils/files'
 import { Preferences } from '../settings/Preferences'
 import {
@@ -53,10 +54,10 @@ import { Support, project } from '../components/Support'
 import { Paper } from '../components/Paper'
 import './style.css'
 const Viewer = lazy(() => import('../viewer/Viewer').then((m) => ({ default: m.Viewer })))
-const detached = new URLSearchParams(location.search).has('editor')
+const detached = desktop || new URLSearchParams(location.search).has('editor')
 const startReview = new URLSearchParams(location.search).has('review')
 const initialUrl = location.href
-const version = chrome.runtime.getManifest().version
+const version = coreVersion()
 const selectedCert = () => useApp.getState().certs.find((c) => c.id === useApp.getState().selected)
 function edit(change: Parameters<typeof amend>[0]) {
   patch(change)
@@ -77,6 +78,7 @@ function showFailure(message: string) {
   patch({ error: message, pos: null })
 }
 async function activeEditor() {
+  if (desktop) return
   const { editor } = await chrome.storage.session.get('editor')
   if (typeof editor !== 'number') return
   try {
@@ -225,14 +227,14 @@ function App() {
   }, [settings.theme])
   useEffect(() => {
     void (async () => {
-      const current = detached ? (await chrome.windows.getCurrent()).id : undefined
+      const current = !desktop && detached ? (await chrome.windows.getCurrent()).id : undefined
       const existing = await activeEditor()
       if (existing !== undefined && existing !== current) {
         setModal('other')
         setInit(false)
         return
       }
-      if (detached) await chrome.storage.session.set({ editor: current })
+      if (!desktop && detached) await chrome.storage.session.set({ editor: current })
       if (startReview) history.replaceState(null, '', initialUrl.split('&')[0])
       await loadSettings()
       const session = await recover().catch((e) => {
@@ -263,6 +265,7 @@ function App() {
   }, [doPrepare])
   async function open(f: LocalFile) {
     await put(f, useApp.getState().selected, null)
+    discardResult()
     clearError()
     patch({ file: f, pos: null, view: defaultView, result: undefined, busy: '', uncertain: false })
     setPreview(false)
@@ -274,6 +277,7 @@ function App() {
     clearError()
     close()
     patch({ busy: 'Limpando o documento…' })
+    discardResult()
     try {
       await forget()
     } catch {
@@ -322,7 +326,8 @@ function App() {
     clearError()
     patch({ busy: 'Aguardando o salvamento…' })
     try {
-      await download(file.bytes, filename, settings.saveAs)
+      if (desktop) await saveVerified(safeName(filename), result.sha256)
+      else await download(file.bytes, filename, settings.saveAs)
       setSaved(true)
       patch({ busy: '' })
       return true
@@ -361,7 +366,7 @@ function App() {
   }
   const online = link === 'ready'
   return (
-    <main className={'app ' + wideClass}>
+    <main className={'app ' + wideClass + (desktop ? ' desktop' : '')}>
       <div className="contents" inert={!!busy}>
         <header>
           <div className="identity">
@@ -370,7 +375,7 @@ function App() {
               <h1>
                 Magnum <span>Sign</span>
               </h1>
-              <div>Assinador Digital</div>
+              <div>{desktop ? 'Desktop · Windows' : 'Assinador Digital'}</div>
             </div>
           </div>
           {wide && (
@@ -486,7 +491,11 @@ function App() {
                 </button>
                 <button
                   className="link"
-                  onClick={() => void chrome.tabs.create({ url: 'https://validar.iti.gov.br/' })}
+                  onClick={() => {
+                    const url = 'https://validar.iti.gov.br/'
+                    if (desktop) window.open(url, '_blank', 'noopener,noreferrer')
+                    else void chrome.tabs.create({ url })
+                  }}
                 >
                   Validar no ITI <ExternalLink size={12} />
                 </button>
@@ -643,7 +652,7 @@ function App() {
             </button>
           </Dialog>
         )}
-        {modal === 'help' && (
+        {!desktop && modal === 'help' && (
           <Dialog title="Instalar o componente" onClose={close}>
             <p>O Magnum Sign Core conecta o Chrome aos certificados do Windows. Instale o componente {version} para Windows x64 e volte à extensão.</p>
             <a className="primary mt-3" target="_blank" rel="noopener noreferrer"

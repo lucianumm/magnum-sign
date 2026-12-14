@@ -1,6 +1,10 @@
 # Relatório de compatibilidade e limites
 
-**Magnum Sign 0.2.0 · 14 de dezembro de 2026 · avaliação local**
+**Magnum Sign Desktop 0.3.0 e Core 0.2.0 para a loja · 14 de dezembro de 2026**
+
+O Desktop inclui o Core e apresenta o editor pelo WebView2 140 ou posterior. O Core separado para o Chrome aceita a origem da loja. Os ensaios históricos abaixo dizem respeito às versões indicadas. Ainda falta confirmar o fluxo completo do Desktop com credenciais de laboratório A1 e A3 e a instalação pela loja.
+
+Na compilação local do Desktop 0.3.0, a janela indicou conexão com o Core 0.2.0, enumerou certificados e exibiu um PDF de demonstração com duas assinaturas. O relatório indicou integridade confirmada nas duas revisões e cobertura total na segunda. A cadeia local dos certificados de ensaio não era confiável. A conferência não usou chaves pessoais. A inspeção dos MSIs comparou 286 arquivos do Desktop e 253 do Core para Chrome com a saída de compilação.
 
 Na versão 0.1.3, o Core reconheceu uma assinatura invisível no formato `adbe.pkcs7.sha1` e confirmou a cobertura da revisão inteira. Em outro arquivo, com duas assinaturas, identificou as duas revisões e avisou que a posição escolhida se sobrepunha a um selo. As leituras foram locais, sem assinar documentos. Foi observado um resultado de assinatura qualificada aprovada no VALIDAR com certificado A1 na 0.1.3. Isso é evidência específica daquela assinatura e não comprova todos os perfis de assinatura nem a homologação do programa. O perfil AD-RB continua exigindo revogação confirmada para quem vai assinar.
 
@@ -31,7 +35,7 @@ Os certificados de teste são âncoras artificiais apenas para o processo de val
 - O modo básico com política AD-RB 1.3 usa o artefato DER incorporado e requer vínculo ICP e revogação verificada. A leitura PBAD pode depender de suporte adicional no leitor. A classificação local não faz uma validação completa da política, da confiança histórica ou da assinatura da lista oficial de políticas.
 - O carimbo opcional usa o modo ETSI e RFC 3161. O serviço precisa oferecer HTTPS público e atender às validações do cliente. Não há credenciais de serviço incorporadas. Não há AD-RT, AD-RV, AD-RC, AD-RA ou LTV implementados.
 - A cópia de sessão é temporária e é restrita ao perfil local. Encerrar a janela durante a chamada ao provedor pode deixar resultado desconhecido. Não há repetição automática.
-- O instalador e o executável estão sem Authenticode. O ID é de desenvolvimento. Não ocorreu publicação na loja, licenciamento comercial ou certificação oficial.
+- Os instaladores e executáveis do projeto ainda não têm Authenticode. O envio da extensão à loja não representa homologação pelo ITI.
 
 ## Antes do uso em produção
 

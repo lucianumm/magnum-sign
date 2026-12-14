@@ -7,6 +7,7 @@ import { StampPreview } from '../viewer/StampPreview'
 import { Rows } from '../components/Common'
 import { Support, project } from '../components/Support'
 import { z } from 'zod'
+import { coreVersion, desktop, readPreference, writePreference } from '../services/platform'
 const records = z.array(
   z.object({
     id: z.string(),
@@ -17,7 +18,7 @@ const records = z.array(
   }),
 )
 async function read() {
-  return records.safeParse((await chrome.storage.local.get('history')).history).data || []
+  return records.safeParse(await readPreference('history')).data || []
 }
 export async function remember(name: string, result: Results) {
   const file = name.replace(/(?:\d[\s./-]*){11,14}/g, '***')
@@ -28,7 +29,7 @@ export async function remember(name: string, result: Results) {
     cert: result.certificate.id.slice(-8),
     summary: 'Integridade confirmada',
   }
-  await chrome.storage.local.set({ history: [entry, ...(await read())].slice(0, 100) })
+  await writePreference('history', [entry, ...(await read())].slice(0, 100))
 }
 function History() {
   const [items, set] = useState<z.infer<typeof records>>([])
@@ -37,7 +38,7 @@ function History() {
   }, [])
   async function remove(id?: string) {
     const history = items.filter((i) => id && i.id !== id)
-    await chrome.storage.local.set({ history })
+    await writePreference('history', history)
     set(history)
   }
   return (
@@ -121,7 +122,7 @@ export function Preferences({ close, clear }: { close: () => void; clear: () => 
         data.preferred !== current.preferred && certs.some((c) => c.id === data.preferred && c.canSign)
           ? data.preferred
           : selected
-      await chrome.storage.local.set({ settings: data })
+      await writePreference('settings', data)
       if (chosen !== selected) await amend({ selected: chosen })
       patch({ settings: data, selected: chosen })
       close()
@@ -171,9 +172,9 @@ export function Preferences({ close, clear }: { close: () => void; clear: () => 
               ))}
           </select>
         </Field>
-        <Toggle title="Perguntar onde salvar" yes={s.saveAs} set={(saveAs) => change({ saveAs })} />
+        {!desktop && <Toggle title="Perguntar onde salvar" yes={s.saveAs} set={(saveAs) => change({ saveAs })} />}
         <Toggle
-          title="Abrir o PDF na extensão após assinar"
+          title="Abrir o PDF após assinar"
           yes={s.openAfter}
           set={(openAfter) => change({ openAfter })}
         />
@@ -343,7 +344,7 @@ export function Preferences({ close, clear }: { close: () => void; clear: () => 
         </div>
         <Rows
           items={[
-            ['Extensão', chrome.runtime.getManifest().version],
+            desktop ? ['Desktop', import.meta.env.VITE_DESKTOP_VERSION] : ['Extensão', coreVersion()],
             ['Core', version || 'Indisponível'],
             ['Conexão', link === 'ready' ? 'Conectado' : 'Indisponível'],
           ]}

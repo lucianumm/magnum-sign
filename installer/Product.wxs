@@ -3,7 +3,7 @@
            Language="1046" Codepage="1252" Scope="perUser" InstallerVersion="500"
            UpgradeCode="44F75985-F986-408B-B6A7-194498C4CC77">
     <SummaryInformation Description="Magnum Sign Core | Assinador Digital para Windows x64" />
-    <MajorUpgrade DowngradeErrorMessage="Uma versão mais recente do Magnum Sign Core já está instalada." Schedule="afterInstallInitialize"/>
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="Uma versão mais recente do Magnum Sign Core já está instalada." Schedule="afterInstallInitialize"/>
     <Icon Id="Magnum.ico" SourceFile="assets/magnum-sign.ico" />
     <Property Id="ARPPRODUCTICON" Value="Magnum.ico" />
     <Property Id="ARPCOMMENTS" Value="Assinador local de PDFs para a extensão Magnum Sign no Google Chrome." />

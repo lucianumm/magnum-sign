@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/apps/" />
+  <Folder Name="/apps/">
+    <Project Path="apps/desktop/MagnumSign.Desktop.csproj" />
+  </Folder>
   <Folder Name="/apps/native-host/">
     <Project Path="apps/native-host/MagnumSign.Certificates.Tests/MagnumSign.Certificates.Tests.csproj" />
     <Project Path="apps/native-host/MagnumSign.Certificates/MagnumSign.Certificates.csproj" />
