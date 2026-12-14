@@ -46,7 +46,8 @@ try {
         $env:MAGNUM_STORE_ART = Join-Path $base 'previas'
         npm.cmd run store:art
     } finally {Pop-Location}
-    dotnet publish apps/native-host/MagnumSign.Host -c Release --self-contained true --no-restore -p:DebugType=None -o "$base/core" -v:q
+    # Restaure também o runtime autocontido em máquinas sem cache, com os mesmos locks da solução.
+    dotnet publish apps/native-host/MagnumSign.Host -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -p:WarningsAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904 -p:DebugType=None -o "$base/core" -v:q
     & "$PSScriptRoot/package.ps1" -CoreDirectory "$base/core" -Destination "$base/instalador"
     & "$PSScriptRoot/verify-installer.ps1" -Msi "$base/instalador/MagnumSign-Core-x64.msi" -CoreDirectory "$base/core" -Evidence "$base/inspecao"
     & "$PSScriptRoot/distribute.ps1" -Stage $base
