@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/apps/" />
+  <Folder Name="/apps/native-host/">
+    <Project Path="apps/native-host/MagnumSign.Certificates.Tests/MagnumSign.Certificates.Tests.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Certificates/MagnumSign.Certificates.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Core/MagnumSign.Core.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Cryptography/MagnumSign.Cryptography.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Host/MagnumSign.Host.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Pdf/MagnumSign.Pdf.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Protocol.Tests/MagnumSign.Protocol.Tests.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Security/MagnumSign.Security.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Tests/MagnumSign.Tests.csproj" />
+    <Project Path="apps/native-host/MagnumSign.Validation/MagnumSign.Validation.csproj" />
+  </Folder>
+</Solution>

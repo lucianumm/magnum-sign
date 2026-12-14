@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+ <OutputType>Exe</OutputType>
+ <AssemblyName>MagnumSign.Host</AssemblyName>
+ <Product>Magnum Sign Core</Product>
+ <ApplicationIcon>../../../assets/magnum-sign.ico</ApplicationIcon>
+ <Description>Assinador Digital</Description>
+ <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+ <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+ <InvariantGlobalization>false</InvariantGlobalization>
+ <SatelliteResourceLanguages>pt-BR;en</SatelliteResourceLanguages>
+</PropertyGroup>
+<ItemGroup>
+ <ProjectReference Include="../MagnumSign.Certificates/MagnumSign.Certificates.csproj"/>
+ <ProjectReference Include="../MagnumSign.Security/MagnumSign.Security.csproj"/>
+ <ProjectReference Include="../MagnumSign.Validation/MagnumSign.Validation.csproj"/>
+ <InternalsVisibleTo Include="MagnumSign.Protocol.Tests"/>
+</ItemGroup>
+</Project>

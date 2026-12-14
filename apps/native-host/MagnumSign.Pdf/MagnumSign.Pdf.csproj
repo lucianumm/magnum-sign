@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MagnumSign.Tests" />
+    <PackageReference Include="itext" Version="9.8.1.1" />
+    <PackageReference Include="itext.bouncy-castle-adapter" Version="9.8.1.1" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+    <ProjectReference Include="../MagnumSign.Core/MagnumSign.Core.csproj" />
+    <ProjectReference Include="../MagnumSign.Certificates/MagnumSign.Certificates.csproj" />
+    <ProjectReference Include="../MagnumSign.Cryptography/MagnumSign.Cryptography.csproj" />
+    <EmbeddedResource Include="Policy/PA_PAdES_AD_RB_v1_3.der" LogicalName="PA_PAdES_AD_RB_v1_3.der" />
+    <EmbeddedResource Include="../../../assets/selo.png" LogicalName="selo.png" />
+    <EmbeddedResource Include="../../../assets/Inter-*.ttf" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

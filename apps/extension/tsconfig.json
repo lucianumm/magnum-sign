@@ -1,0 +1,2 @@
+{"compilerOptions":{"target":"ES2023","lib":["ESNext","DOM","DOM.Iterable"],"module":"ESNext","moduleResolution":"bundler","strict":true,"noEmit":true,"allowSyntheticDefaultImports":true,"skipLibCheck":true,"jsx":"react-jsx","types":["vite/client","chrome","node"]},"include":["src","tests","vite.config.ts"]}
+

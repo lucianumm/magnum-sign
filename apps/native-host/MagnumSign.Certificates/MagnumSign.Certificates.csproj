@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../MagnumSign.Core/MagnumSign.Core.csproj" />
+    <InternalsVisibleTo Include="MagnumSign.Certificates.Tests" />
+  </ItemGroup>
+</Project>

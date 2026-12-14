@@ -1,0 +1,46 @@
+MAGNUM SIGN  |  ASSINADOR DIGITAL
+Segurança, autenticidade e precisão.
+
+Versão 0.2.0 de avaliação para Windows x64 e Google Chrome
+
+COMO COMEÇAR
+
+1. Extraia o ZIP inteiro para uma pasta permanente. Não execute o MSI dentro do ZIP.
+2. Confira a origem do pacote e o SHA-256 externo. Esta versão ainda não tem assinatura de código. Não desative as proteções do Windows.
+3. Feche janelas anteriores do Magnum Sign e execute MagnumSign-Core-x64.msi com seu usuário do Windows. Ele instala o Core e o runtime .NET localmente.
+4. No Google Chrome, abra chrome://extensions e ative o modo do desenvolvedor para esta avaliação. Clique em “Carregar sem compactação” e selecione a pasta “extensao”. Mantenha essa pasta no local. Não selecione a pasta do MSI.
+5. Fixe o Magnum Sign na barra de ferramentas. A janela deve mostrar “Conectado”. A versão da extensão precisa ser a mesma do Core.
+6. Confira os certificados, abra um PDF e posicione o selo. Verifique o documento e o certificado na revisão. Só autorize no Windows se reconhecer a operação. O PIN, se necessário, é solicitado pelo próprio provedor.
+7. Ao concluir, confira o relatório e clique em “Salvar PDF assinado”. Não confunda o selo visual ou a integridade do arquivo com prova de conformidade.
+
+ASSINATURAS ADICIONAIS
+
+Abra o PDF já assinado e adicione o novo selo. Se houver selos visíveis, use o menu Posição para selecionar “Sobre o selo 1” ou arraste o selo até o local desejado. Confira a legibilidade. O programa cria uma revisão nova e conserva os bytes da anterior.
+Depois de assinar, “Salvar e adicionar outra assinatura” permite continuar na mesma cópia.
+
+MANUTENÇÃO
+
+O MSI instala por usuário em %LOCALAPPDATA%\Magnum Sign Core.
+A identificação de desenvolvimento da extensão é hjiancocgeeaojdejlandaaddpbppdmh.
+Em Aplicativos instalados do Windows, procure Magnum Sign Core para remover o componente.
+Para excluir também a extensão e seus dados locais, remova-a no Chrome.
+
+Se sua organização permite scripts PowerShell, abra a pasta extraída no PowerShell de 64 bits.
+O primeiro comando exige PowerShell 7.3 ou mais recente.
+
+  .\check-bundle.ps1 -Pasta .
+  .\core.ps1 -Acao Instalar
+  .\core.ps1 -Acao Verificar
+  .\core.ps1 -Acao Reparar
+  .\core.ps1 -Acao Remover
+
+Execute somente a ação desejada. A verificação do pacote confere os arquivos com o inventário local. O hash externo do ZIP deve vir de uma fonte confiável.
+
+LEITURA RECOMENDADA
+
+documentacao\MANUAL.md explica o fluxo e a recuperação.
+documentacao\PRIVACIDADE.md descreve a retenção e as conexões opcionais.
+documentacao\COMPATIBILIDADE.md distingue os testes realizados das validações ainda pendentes.
+documentacao\LICENCAS.md descreve as condições para avaliar a distribuição comercial.
+
+Esta versão não possui homologação do ITI. Antes do uso profissional, valide o ambiente, o perfil exigido e os certificados com os destinatários. O certificado público incorporado pode expor dados pessoais mesmo quando o identificador estiver oculto no selo.

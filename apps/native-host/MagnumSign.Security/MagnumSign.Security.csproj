@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
+<ProjectReference Include="../MagnumSign.Core/MagnumSign.Core.csproj"/>
+<ProjectReference Include="../MagnumSign.Cryptography/MagnumSign.Cryptography.csproj"/>
+</ItemGroup></Project>

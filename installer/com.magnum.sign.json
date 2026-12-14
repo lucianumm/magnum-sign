@@ -1,0 +1,9 @@
+{
+  "name": "com.magnum.sign",
+  "description": "Magnum Sign Core | Assinador Digital",
+  "path": "MagnumSign.Host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://hjiancocgeeaojdejlandaaddpbppdmh/"
+  ]
+}
