@@ -60,10 +60,13 @@ internal static class Setup
     static void VerifyCore() {
         CheckDirectory(CorePath);
         if(!HasCore())throw new InvalidOperationException("O registro do Core não foi encontrado após a instalação.");
+        VerifyCoreFiles(CorePath);
+    }
+    static void VerifyCoreFiles(string folder) {
         using(var reader=new StreamReader(Asset("core.sha256"))) {
             string line;
             while((line=reader.ReadLine())!=null){
-                var full=Path.Combine(CorePath,line.Substring(66));
+                var full=Path.Combine(folder,line.Substring(66));
                 if(!File.Exists(full)||Digest(full)!=line.Substring(0,64))
                     throw new InvalidOperationException("O Core instalado não corresponde ao pacote 0.2.0. Confira a versão ou faça o reparo com o MSI original.");
             }
@@ -212,7 +215,8 @@ internal static class Setup
         Validate("core.msi",MsiHash);
         PrepareExtension(Path.Combine(target,"extensao"));
         PrepareExtension(Path.Combine(target,"extensao"));
-        if(HasCore())VerifyCore();
+        // Use the staged build even when an older version is installed in this profile.
+        VerifyCoreFiles(Path.GetFullPath(args[1]));
         Console.WriteLine("Recursos, tela inicial, guia do Chrome, arquivos, reinstalação e integridade conferidos.");
     }
 #else
@@ -220,7 +224,7 @@ internal static class Setup
     public static void Main(){
         try{
             bool created;
-            using(var running=new Mutex(true,@"Local\MagnumSign-Local-Setup-013",out created)){
+            using(var running=new Mutex(true,@"Local\MagnumSign-Local-Setup-020",out created)){
                 if(!created){MessageBox.Show("O assistente já está aberto.","Magnum Sign");return;}
                 var app=new Application();
                 CreateUI();

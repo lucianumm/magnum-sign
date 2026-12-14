@@ -45,7 +45,7 @@ try {
     $qa="$dir/QA.exe"
     & "$net/csc.exe" @options /target:exe /define:QA "/out:$qa" $generated
     $qaDir=Join-Path $dir ('qa-'+[Guid]::NewGuid().ToString('N').Substring(0,8))
-    & $qa $qaDir
+    & $qa $qaDir "$source/core"
     Write-Host "Inspeção local: $qaDir"
   }
   $sourceCode=(Get-Content installer\local\Setup.cs -Raw).Replace('@MSI_SHA256@',$msiHash).Replace('@EXTENSION_SHA256@',$zipHash)
