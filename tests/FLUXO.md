@@ -28,8 +28,16 @@ try {
 }
 ```
 
-Uma execução completa de `dotnet test` com a variável definida também gera os dados necessários. Para repetir com uma cópia específica da compilação, aponte `MAGNUM_FLOW_DIST` para uma pasta contendo `manifest.json`. Use a mesma versão do Core e da extensão. Cada execução abre um perfil novo, sem acessar o navegador pessoal. O Playwright remove os downloads temporários ao encerrar o perfil.
+Uma execução completa de `dotnet test` com a variável definida também gera os dados necessários. Para repetir com uma cópia específica da compilação, aponte `MAGNUM_FLOW_DIST` para uma pasta contendo `manifest.json`. Use a versão do Core indicada em `apps/extension/core.json` e a chave pública da loja. Cada execução abre um perfil novo, sem acessar o navegador pessoal. O Playwright remove os downloads temporários ao encerrar o perfil.
 
 ## Alcance dos resultados
 
 A transcrição contém resultados de operações já executadas. O teste não instala o MSI, não abre o canal nativo do Chrome com o executável, não aciona um token e não consulta os certificados da pessoa usuária. A aprovação no navegador é exercitada contra a resposta gravada. O diálogo do Windows, o middleware, o controle de PIN e uma assinatura ao vivo com certificado ICP-Brasil continuam a exigir ensaios próprios. Este teste não demonstra conformidade ICP-Brasil nem homologação pelo ITI.
+
+## Conexão com o Windows
+
+O teste unitário `apps/extension/tests/connection.test.ts` simula os eventos de uma porta em memória. Confere a versão independente da extensão, a recusa da origem, o Core ausente ou antigo, a lista vazia e o limite de uma nova tentativa para leituras interrompidas.
+
+O fluxo de Windows em `.github/workflows/windows.yml` usa um ambiente descartável no envio para main ou na execução manual. Antes de instalar, `e2e/installation.mjs` exige o diagnóstico correto e o link do MSI da loja. Depois de instalar e após o reparo, `e2e/host.mjs` usa a porta nativa real, reabre a extensão e confere as duas revisões de um PDF de ensaio. Nenhum campo de certificado é registrado.
+
+O script `scripts/test-installed.ps1` recusa uma máquina que já tenha o Core. Em uma máquina descartável, o parâmetro opcional `-MsiAnterior` permite reproduzir a migração de um MSI experimental conhecido (0.1.0, 0.1.3 ou 0.2.0). A integração contínua testa a instalação limpa e a migração de mesma versão 0.2.0, com validação de SHA-256 do ZIP e do MSI antigos.

@@ -13,7 +13,7 @@ $origin = (Get-Content installer/com.magnum.sign.json -Raw | ConvertFrom-Json).a
 $manifest = Get-Content apps/extension/public/manifest.json -Raw | ConvertFrom-Json
 $product = ([xml](Get-Content installer/Product.wxs -Raw)).Wix.Package
 $version = [Reflection.AssemblyName]::GetAssemblyName((Join-Path $core 'MagnumSign.Host.dll')).Version.ToString(3)
-if ($version -ne $manifest.version -or $version -ne $product.Version) { throw 'Versões divergentes entre o Core, o MSI e a extensão' }
+if ($version -ne (Get-Content apps/extension/core.json -Raw | ConvertFrom-Json).version -or $version -ne $product.Version) { throw 'Versões divergentes entre o Core, o MSI e core.json' }
 $hashed = [Security.Cryptography.SHA256]::HashData([Convert]::FromBase64String($manifest.key))
 $id = -join ([Convert]::ToHexString($hashed)[0..31] | ForEach-Object { [char](97 + [Convert]::ToInt32([string]$_,16)) })
 if ($origin.Count -ne 1 -or $origin[0] -ne "chrome-extension://$id/" -or !(Select-String -SimpleMatch $origin[0] apps/native-host/MagnumSign.Host/Program.cs -Quiet)) { throw "O ID da extensão não confere com o host" }

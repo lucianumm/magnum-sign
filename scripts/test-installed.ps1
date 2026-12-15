@@ -11,7 +11,13 @@ $msi=Join-Path $folder 'MagnumSign-Core-x64.msi'
 $previous = $null
 if($MsiAnterior){
     $previous=(Resolve-Path -LiteralPath $MsiAnterior).Path
-    if ((Get-FileHash -LiteralPath $previous).Hash -ne 'D719EA33063A4CC16CF1B259AF8D727563E691B04EA16A391F04FEE38D96F11C') {throw 'MSI 0.1.0 diferente do inventário original.'}
+    $known = @{
+        'D719EA33063A4CC16CF1B259AF8D727563E691B04EA16A391F04FEE38D96F11C' = '0.1.0'
+        'ED7B16911305F0C0B9E9760C1633B40544984706D0FD5CDDE92B9BED53781F99' = '0.1.3'
+        '98B34553415488F7EA7DFF785F44E3917194EC4A6D2B3E0BB85C34761E58A175' = '0.2.0'
+    }
+    $previousVersion = $known[(Get-FileHash -LiteralPath $previous).Hash]
+    if (!$previousVersion) {throw 'MSI anterior diferente do inventário original.'}
 }
 $dest=Join-Path $env:LOCALAPPDATA 'Magnum Sign Core'
 $registration='Software\Google\Chrome\NativeMessagingHosts\com.magnum.sign'
@@ -40,15 +46,23 @@ try {
     if ($previous) {
         $legacy=$true
         Invoke-MagnumWindowsInstaller '/i' $previous
-        if([Reflection.AssemblyName]::GetAssemblyName("$dest/MagnumSign.Host.dll").Version.ToString(3) -ne '0.1.0'){throw 'Versão anterior incorreta.'}
-        Write-Host 'Versão 0.1.0 instalada para o teste de atualização.'
+        if([Reflection.AssemblyName]::GetAssemblyName("$dest/MagnumSign.Host.dll").Version.ToString(3) -ne $previousVersion){throw 'Versão anterior incorreta.'}
+        Write-Host "Versão $previousVersion instalada para o teste de atualização."
     }
+    Push-Location "$root/apps/extension"
+    try {
+        $scenario = if ($previous) { 'forbidden' } else { 'missing' }
+        node e2e/installation.mjs $scenario
+    } finally { Pop-Location }
     $started=$true
     & "$PSScriptRoot/core.ps1" -Pasta $folder -Acao Instalar -Silencioso
-    & "$PSScriptRoot/core.ps1" -Pasta $folder -Acao Reparar -Silencioso
     & "$PSScriptRoot/core.ps1" -Pasta $folder -Acao Verificar
     Push-Location "$root/apps/extension"
-    try {npm.cmd run test:host}
+    try {
+        npm.cmd run test:host
+        & "$PSScriptRoot/core.ps1" -Pasta $folder -Acao Reparar -Silencioso
+        npm.cmd run test:host
+    }
     finally {Pop-Location}
 } finally {
     Remove-Item Env:MAGNUM_INSTALLED_EXTENSION -ErrorAction SilentlyContinue

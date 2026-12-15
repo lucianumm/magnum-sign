@@ -1,7 +1,7 @@
 MAGNUM SIGN  |  ASSINADOR DIGITAL
 Segurança, autenticidade e precisão.
 
-Extensão 0.2.0 para avaliação com Google Chrome no Windows x64
+Extensão 0.2.1 para avaliação com Google Chrome no Windows x64
 
 Para usar o aplicativo independente sem extensão, baixe o MSI do Magnum Sign Desktop em
 https://github.com/lucianumm/magnum-sign/releases/tag/v0.3.0
@@ -13,7 +13,7 @@ COMO COMEÇAR
 2. Confira a origem do pacote e o SHA-256 externo. Esta versão ainda não tem assinatura de código. Não desative as proteções do Windows.
 3. Feche janelas anteriores do Magnum Sign e execute MagnumSign-Core-x64.msi com seu usuário do Windows. Ele instala o Core e o runtime .NET localmente.
 4. No Google Chrome, abra chrome://extensions e ative o modo do desenvolvedor para esta avaliação. Clique em “Carregar sem compactação” e selecione a pasta “extensao”. Mantenha essa pasta no local. Não selecione a pasta do MSI.
-5. Fixe o Magnum Sign na barra de ferramentas. A janela deve mostrar “Conectado”. A versão da extensão precisa ser a mesma do Core.
+5. Fixe o Magnum Sign na barra de ferramentas. A janela deve mostrar “Conectado”. A extensão 0.2.1 usa o Core 0.2.0 da loja.
 6. Confira os certificados, abra um PDF e posicione o selo. Verifique o documento e o certificado na revisão. Só autorize no Windows se reconhecer a operação. O PIN, se necessário, é solicitado pelo próprio provedor.
 7. Ao concluir, confira o relatório e clique em “Salvar PDF assinado”. Não confunda o selo visual ou a integridade do arquivo com prova de conformidade.
 

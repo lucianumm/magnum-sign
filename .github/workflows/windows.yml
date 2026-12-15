@@ -32,16 +32,23 @@ jobs:
         run: ./scripts/build.ps1 -Stage artifacts/ci -PrepararNavegador
       - name: Package the standalone Windows application
         run: ./scripts/desktop.ps1 -Stage artifacts/desktop
-      - name: Verify setup resources and Chrome Web Store draft
+      - name: Verify setup resources and Chrome Web Store update
         run: |
           ./scripts/build-local-setup.ps1 -Release artifacts/ci -Test
           ./scripts/store.ps1 -Stage artifacts/ci
       - name: Exercise installed MSI on disposable Windows runner
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         run: |
           $version = (Get-Content apps/extension/public/manifest.json -Raw | ConvertFrom-Json).version
           $env:MAGNUM_TEST_ARTIFACTS = (Resolve-Path 'artifacts/ci/pdf-test').Path
-          ./scripts/test-installed.ps1 -Pasta "artifacts/ci/Magnum-Sign-$version" -Temporario
+          $bundle = "artifacts/ci/Magnum-Sign-$version"
+          ./scripts/test-installed.ps1 -Pasta $bundle -Temporario
+          # The old manual edition has the same Core version but a different extension ID.
+          $asset = 'Magnum-Sign-0.2.0-win-x64.zip'
+          Invoke-WebRequest "https://github.com/lucianumm/magnum-sign/releases/download/v0.2.0/$asset" -OutFile "artifacts/$asset"
+          if ((Get-FileHash "artifacts/$asset").Hash -ne 'D1E61873CB20CCB9A36DF458009348B264CB631049A21D742140693228B8FF2A') { throw 'Unexpected legacy package' }
+          Expand-Archive -LiteralPath "artifacts/$asset" -DestinationPath artifacts/legacy
+          ./scripts/test-installed.ps1 -Pasta $bundle -Temporario -MsiAnterior artifacts/legacy/Magnum-Sign-0.2.0/MagnumSign-Core-x64.msi
       - uses: actions/upload-artifact@v4
         with:
           name: magnum-sign-evaluation
@@ -50,6 +57,8 @@ jobs:
             artifacts/desktop/SHA256-Desktop.txt
             artifacts/ci/instalador/MagnumSign-Core-x64.msi
             artifacts/ci/*-win-x64.zip
+            artifacts/ci/Chrome-Web-Store/Magnum-Sign-Chrome-Web-Store-*.zip
+            artifacts/ci/Chrome-Web-Store/SHA256.txt
             artifacts/ci/*-extensao.zip
             artifacts/ci/SHA256-ZIP.txt
             artifacts/ci/inspecao/inspecao.json

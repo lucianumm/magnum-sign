@@ -8,6 +8,7 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
     <ProjectReference Include="../MagnumSign.Host/MagnumSign.Host.csproj" />
     <Using Include="Xunit" />
+    <None Include="../../extension/core.json" Link="core.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../extension/public/manifest.json" Link="extension-manifest.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

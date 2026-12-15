@@ -1,6 +1,8 @@
 # Relatório de compatibilidade e limites
 
-**Magnum Sign Desktop 0.3.0 e Core 0.2.0 para a loja · 14 de dezembro de 2026**
+**Extensão 0.2.1, Core 0.2.0 da loja e Desktop 0.3.0 · 15 de dezembro de 2026**
+
+A migração local do Core manual 0.1.3 para o Core 0.2.0 da loja foi testada no Windows x64. No Chrome for Testing, com a chave pública da loja e o registro nativo real, a extensão 0.2.1 listou os certificados ao iniciar, atualizar e recarregar. O teste conferiu duas revisões de um PDF gerado para ensaio. A extensão 0.2.0 também se conectou ao Core da loja. O ensaio não utilizou uma chave pessoal nem incluiu a publicação da atualização pelo painel.
 
 O Desktop inclui o Core e apresenta o editor pelo WebView2 140 ou posterior. O Core separado para o Chrome aceita a origem da loja. Os ensaios históricos abaixo dizem respeito às versões indicadas. Ainda falta confirmar o fluxo completo do Desktop com credenciais de laboratório A1 e A3 e a instalação pela loja.
 

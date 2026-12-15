@@ -39,8 +39,10 @@
 | Para quem quer | Instalação |
 | --- | --- |
 | **Assinar sem extensão** | [Baixar o Desktop 0.3.0 para Windows x64](https://github.com/lucianumm/magnum-sign/releases/download/v0.3.0/Magnum-Sign-Desktop-0.3.0-x64.msi). Execute o MSI e abra **Magnum Sign Desktop** no menu Iniciar. O Core já vem incluído. |
-| **Usar o Chrome** | A extensão 0.2.0 foi enviada para análise. Quando estiver disponível na [Chrome Web Store](https://chromewebstore.google.com/detail/dkjhpbkpaheohnigmlkplbbgdpcjjamh), adicione-a ao Chrome e instale o [Core 0.2.0 da loja](https://github.com/lucianumm/magnum-sign/releases/download/v0.3.0/Magnum-Sign-Core-Chrome-0.2.0-x64.msi). |
+| **Usar o Chrome** | Adicione a [extensão da Chrome Web Store](https://chromewebstore.google.com/detail/dkjhpbkpaheohnigmlkplbbgdpcjjamh) e instale o [Core 0.2.0 para Chrome](https://github.com/lucianumm/magnum-sign/releases/download/v0.3.0/Magnum-Sign-Core-Chrome-0.2.0-x64.msi). As extensões 0.2.0 e 0.2.1 da loja usam esse mesmo MSI. Quem já instalou esse Core pode mantê-lo. |
 | **Usar a edição experimental anterior** | O [assistente 0.2.0](https://github.com/lucianumm/magnum-sign/releases/tag/v0.2.0) usa a extensão carregada manualmente e um Core com ID próprio. A troca pelo Core da loja desativa a conexão dessa edição. |
+
+**A extensão está desconectada?** O Core experimental 0.1.3 ou 0.2.0 só autoriza a cópia antiga. Salve seus PDFs, instale o MSI para Chrome acima com seu usuário do Windows e clique em **Atualizar certificados**. Confira as [instruções de conexão](docs/MANUAL.md#extensão-da-chrome-web-store).
 
 O Desktop usa o [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) 140 ou posterior. A extensão requer Chrome 140 ou posterior. Ambas as edições usam Windows x64 e aceitam certificados A1 e dispositivos A3 compatíveis com o Windows. Os instaladores ainda não têm assinatura Authenticode. Confira o [SHA-256 dos arquivos](https://github.com/lucianumm/magnum-sign/releases/download/v0.3.0/SHA256SUMS.txt).
 

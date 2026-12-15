@@ -31,7 +31,7 @@ try {
     if ($migration.Count -and ($migration.Count -ne 1 -or $pkg.Version -ne '0.2.0' -or $pkg.MajorUpgrade.AllowSameVersionUpgrades -ne 'yes')) {
         throw 'Migração de edição inesperada no MSI.'
     }
-    if ($pkg.Scope -ne 'perUser' -or $pkg.Version -ne $manifest.version -or $pkg.StandardDirectory.Id -ne 'LocalAppDataFolder' -or
+    if ($pkg.Scope -ne 'perUser' -or $pkg.Version -ne (Get-Content apps/extension/core.json -Raw | ConvertFrom-Json).version -or $pkg.StandardDirectory.Id -ne 'LocalAppDataFolder' -or
         $dir.Name -ne 'Magnum Sign Core' -or $dir.Component.Bitness -ne 'always64' -or
         $pkg.UpgradeCode -ne '{44F75985-F986-408B-B6A7-194498C4CC77}' -or !$pkg.MajorUpgrade -or !$dir.Component.RemoveFolder) {
         throw 'Escopo, arquitetura, atualização, remoção ou pasta inesperados no MSI'

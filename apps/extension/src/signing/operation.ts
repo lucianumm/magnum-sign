@@ -10,47 +10,59 @@ let review: { snapshot: State; info: Prepared } | undefined
 let authorizing = false
 let detection: Native | undefined
 export const clearError = () => patch({ error: '', code: '' })
-const lost = ['DISCONNECTED', 'TIMEOUT', 'UNAVAILABLE', 'PROTOCOL', 'MISSING', 'VERSION']
+const lost = [
+  'DISCONNECTED', 'TIMEOUT', 'UNAVAILABLE', 'PROTOCOL', 'MISSING', 'VERSION',
+  'FORBIDDEN', 'START_FAILED', 'EXTENSION_ID',
+]
 
-export function fail(err: unknown) {
+function failureState(code: string): State['link'] {
+  if (code === 'MISSING') return 'missing'
+  if (code === 'VERSION') return 'version'
+  if (code === 'FORBIDDEN' || code === 'EXTENSION_ID') return 'forbidden'
+  return 'failed'
+}
+
+export function fail(err: unknown, uncertain = false) {
   const code = err instanceof HostError ? err.code : ''
   const message = err instanceof Error ? err.message : 'Não foi possível concluir a operação.'
-  if (lost.includes(code)) {
-    patch({
-      certs: [],
-      version: '',
-      link: code === 'MISSING' ? 'missing' : code === 'VERSION' ? 'version' : 'failed',
-    })
-  }
-  patch({ error: message, code, busy: '' })
+  if (lost.includes(code)) patch({ certs: [], version: '', link: failureState(code) })
+  patch({
+    error: uncertain
+      ? 'Não foi possível confirmar o resultado da assinatura. Confira o documento antes de repetir.'
+      : message,
+    code,
+    busy: '',
+  })
 }
 
 export async function connect() {
   if (detection || host) return
   patch({ link: 'checking', version: '' })
-  try {
-    const native = (detection = new Native())
-    const version = await native.version()
-    patch({ link: 'found', version })
-    const certs = await native.list()
-    const { selected, settings } = useApp.getState()
-    const next = choose(certs, selected, settings.preferred)
-    patch({ link: 'ready', certs, selected: next })
-    if (selected && !next)
-      patch({
-        error:
-          'O certificado escolhido não está mais disponível. Confira o dispositivo antes de escolher outro.',
-      })
-  } catch (e) {
-    const code = e instanceof HostError ? e.code : ''
-    patch({
-      certs: [],
-      link: code === 'MISSING' ? 'missing' : code === 'VERSION' ? 'version' : 'failed',
-    })
-    if (code !== 'MISSING') fail(e)
-  } finally {
-    detection?.close()
-    detection = undefined
+  // Only restart an interrupted read. Never retry a signing session or a rejected origin.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const native = (detection = new Native())
+      const version = await native.version()
+      patch({ link: 'found', version })
+      const certs = await native.list()
+      const { selected, settings } = useApp.getState()
+      const next = choose(certs, selected, settings.preferred)
+      patch({ link: 'ready', certs, selected: next })
+      if (selected && !next)
+        patch({
+          error:
+            'O certificado escolhido não está mais disponível. Confira o dispositivo antes de escolher outro.',
+        })
+      return
+    } catch (e) {
+      if (attempt === 0 && e instanceof HostError && e.code === 'DISCONNECTED') continue
+      patch({ certs: [], link: 'failed', version: '' })
+      fail(e)
+      return
+    } finally {
+      detection?.close()
+      detection = undefined
+    }
   }
 }
 
@@ -195,7 +207,7 @@ export async function approve(info: Prepared) {
           ['INTEGRITY', 'DIGEST', 'SIZE', 'RESPONSE_SIZE', 'PROVIDER_TIMEOUT'].includes(e.code)))
     if (submitted && !uncertain) await setPending(false).catch(() => {})
     patch({ uncertain })
-    fail(e)
+    fail(e, uncertain)
     return false
   } finally {
     authorizing = false

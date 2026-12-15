@@ -24,7 +24,7 @@ try {
     } finally { Pop-Location }
     dotnet publish apps/desktop -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -p:DebugType=None "-p:DesktopAssets=$bundle" -o $desktop -v:q
     & "$PSScriptRoot/notices.ps1" -core $desktop -project apps/desktop -assembly MagnumSign.Desktop
-    $expected = (Get-Content apps/extension/public/manifest.json -Raw | ConvertFrom-Json).version
+    $expected = (Get-Content apps/extension/core.json -Raw | ConvertFrom-Json).version
     if ([Reflection.AssemblyName]::GetAssemblyName("$desktop/MagnumSign.Host.dll").Version.ToString(3) -ne $expected) {
         throw 'O Core e o editor não correspondem.'
     }

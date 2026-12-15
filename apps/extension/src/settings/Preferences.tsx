@@ -7,7 +7,7 @@ import { StampPreview } from '../viewer/StampPreview'
 import { Rows } from '../components/Common'
 import { Support, project } from '../components/Support'
 import { z } from 'zod'
-import { coreVersion, desktop, readPreference, writePreference } from '../services/platform'
+import { desktop, readPreference, writePreference } from '../services/platform'
 const records = z.array(
   z.object({
     id: z.string(),
@@ -344,7 +344,7 @@ export function Preferences({ close, clear }: { close: () => void; clear: () => 
         </div>
         <Rows
           items={[
-            desktop ? ['Desktop', import.meta.env.VITE_DESKTOP_VERSION] : ['Extensão', coreVersion()],
+            desktop ? ['Desktop', import.meta.env.VITE_DESKTOP_VERSION] : ['Extensão', chrome.runtime.getManifest().version],
             ['Core', version || 'Indisponível'],
             ['Conexão', link === 'ready' ? 'Conectado' : 'Indisponível'],
           ]}

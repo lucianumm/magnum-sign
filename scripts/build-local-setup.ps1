@@ -8,11 +8,11 @@ try {
   $source=(Resolve-Path -LiteralPath $Release).Path
   $manifest=Get-Content 'apps/extension/dist/manifest.json' -Raw | ConvertFrom-Json
   $version=$manifest.version
-  if($version -ne '0.2.0'){throw 'O código fonte deste assistente é específico da versão 0.2.0.'}
+  if($version -ne '0.2.1'){throw 'O código fonte deste assistente é específico da versão 0.2.1.'}
   $zip=Join-Path $source "Magnum-Sign-$version-extensao.zip"
   $msi=Join-Path $source "Magnum-Sign-$version/MagnumSign-Core-x64.msi"
   $evidence=Get-Content (Join-Path $source 'inspecao/inspecao.json') -Raw | ConvertFrom-Json
-  if (!$version -or $evidence.version -ne $version -or !$evidence.payloadMatches -or
+  if (!$version -or $evidence.version -ne '0.2.0' -or $evidence.version -ne (Get-Content apps/extension/core.json -Raw | ConvertFrom-Json).version -or !$evidence.payloadMatches -or
       $evidence.sha256 -cne (Get-FileHash -LiteralPath $msi).Hash -or !(Test-Path -LiteralPath $zip)){
     throw 'O MSI e a extensão precisam corresponder ao pacote inspecionado.'
   }

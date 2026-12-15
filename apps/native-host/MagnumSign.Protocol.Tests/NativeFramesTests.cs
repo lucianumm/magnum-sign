@@ -54,9 +54,10 @@ public class NativeFramesTests
     }
 
     [Fact]
-    public void VersionOfNativeHostMatchesExtensionManifest()
+    public void NativeHostMatchesExtensionContract()
     {
-        using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "extension-manifest.json")));
+        using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "core.json")));
+        Assert.Equal($"chrome-extension://{manifest.RootElement.GetProperty("extensionId").GetString()}/", Origin());
         var request = Frame(JsonSerializer.Serialize(new { requestId = Guid.NewGuid(), protocolVersion = 1, action = "getVersion", payload = new { } }));
         var (exit, output) = Run(request, Origin());
         Assert.Equal(0, exit);
@@ -111,7 +112,7 @@ public class NativeFramesTests
     {
         var origin = Origin();
         foreach (string[] args in new string[][] {
-            [], ["https://example.org/"], ["chrome-extension://invalid/"], [origin + "x"],
+            [], ["chrome-extension://hjiancocgeeaojdejlandaaddpbppdmh/"], ["https://example.org/"], ["chrome-extension://invalid/"], [origin + "x"],
             [origin, "--unexpected"], [origin, "--parent-window=abc"], [origin, "--parent-window=0", "extra"],
             [origin, "--parent-window=+7"], [origin, "--parent-window=18446744073709551616"]
         })

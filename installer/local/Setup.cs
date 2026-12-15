@@ -13,8 +13,8 @@ using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 [assembly: AssemblyTitle("Magnum Sign | Instalador local")]
-[assembly: AssemblyVersion("0.2.0.0")]
-[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.2.1.0")]
+[assembly: AssemblyFileVersion("0.2.1.0")]
 [assembly: AssemblyProduct("Magnum Sign")]
 [assembly: AssemblyCompany("Magnum Sign")]
 
@@ -25,7 +25,7 @@ internal static class Setup
     const string RegistryPath=@"HKEY_CURRENT_USER\Software\Google\Chrome\NativeMessagingHosts\com.magnum.sign";
     static readonly string Local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     static readonly string CorePath=Path.Combine(Local,"Magnum Sign Core");
-    static readonly string VersionPath=Path.Combine(Local,@"Magnum Sign\0.2.0");
+    static readonly string VersionPath=Path.Combine(Local,@"Magnum Sign\0.2.1");
     static readonly string ExtPath=Path.Combine(VersionPath,"extensao");
     static Window dialog;
     static bool busy, ready;

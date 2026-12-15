@@ -39,7 +39,9 @@ function Assert-MagnumInstallation {
         $native.allowed_origins.Count -ne 1 -or $native.allowed_origins[0] -cne "chrome-extension://$id/" -or
         !(Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Manifesto, origem ou executavel invalido.' }
     $version = [Reflection.AssemblyName]::GetAssemblyName((Join-Path $dest 'MagnumSign.Host.dll')).Version.ToString(3)
-    if ($version -ne $meta.version) { throw 'Versoes do Core e da extensao diferem.' }
+    Assert-MagnumChecksum 'documentacao/inspecao.json'
+    $report = Get-Content -LiteralPath (Join-Path $folder 'documentacao\inspecao.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($version -ne $report.version -or $report.origin -cne $native.allowed_origins[0]) { throw 'Core instalado diverge do pacote verificado.' }
     Write-Host "Magnum Sign Core $version instalado para o usuario. Origem $id."
 }
 Assert-MagnumChecksum 'MagnumSign-Core-x64.msi'

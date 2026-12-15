@@ -31,7 +31,7 @@
    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#142E51" Offset="0"/><GradientStop Color="#071322" Offset="1"/></LinearGradientBrush></Border.Background>
    <DockPanel>
     <Image Name="Logo" DockPanel.Dock="Left" Width="45" Height="45" Margin="0,0,10,0"/>
-    <TextBlock DockPanel.Dock="Right" Text="VERSÃO LOCAL    0.2.0" VerticalAlignment="Center" Foreground="#BDCADA" FontSize="11" FontWeight="SemiBold"/>
+    <TextBlock DockPanel.Dock="Right" Text="VERSÃO LOCAL    0.2.1" VerticalAlignment="Center" Foreground="#BDCADA" FontSize="11" FontWeight="SemiBold"/>
     <StackPanel VerticalAlignment="Center"><TextBlock Foreground="White" FontWeight="Bold" FontSize="21">Magnum <Run Foreground="#F2C472">Sign</Run></TextBlock><TextBlock Text="ASSINADOR DIGITAL" FontSize="10" Foreground="#D3DEEE"/></StackPanel>
    </DockPanel>
   </Border>

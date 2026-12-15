@@ -1,5 +1,6 @@
 // Capturas reais em um perfil de teste, com pessoa e documento fictícios.
 // Este script fica fora da pasta da extensão e não solicita nenhuma assinatura.
+import core from '../core.json' with { type: 'json' }
 import { chromium, expect } from '@playwright/test'
 import { readFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -12,7 +13,7 @@ mkdirSync(out, { recursive: true })
 const fixture = JSON.parse(readFileSync(process.env.MAGNUM_FLOW_FIXTURE,'utf8').replace(/^\uFEFF/,''))
 const manifest = JSON.parse(readFileSync(join(dist,'manifest.json')))
 assert.equal(fixture.kind,'magnum-test-only-v1')
-assert.equal(fixture.version.version,manifest.version)
+assert.equal(fixture.version.version,core.version)
 const id = createHash('sha256').update(Buffer.from(manifest.key,'base64')).digest('hex')
   .slice(0,32).replace(/./g,c => String.fromCharCode(97 + parseInt(c,16)))
 const url = 'chrome-extension://' + id + '/index.html'

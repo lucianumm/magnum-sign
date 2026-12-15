@@ -5,11 +5,9 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 export default defineConfig(({ mode }) => {
   const desktop = mode === 'desktop'
   const outDir = desktop ? 'dist-desktop' : 'dist'
-  const version = JSON.parse(readFileSync('public/manifest.json', 'utf8')).version
   const input: Record<string, string> = { popup: 'index.html' }
   if (!desktop) input.background = 'src/background/index.ts'
   return {
-    define: { 'import.meta.env.VITE_CORE_VERSION': JSON.stringify(version) },
     plugins: [
       react(),
       tailwindcss(),

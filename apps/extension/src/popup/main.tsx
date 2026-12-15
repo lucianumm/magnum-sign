@@ -27,7 +27,7 @@ import {
 import { useApp, loadSettings, patch } from '../stores/app'
 import { put, amend, recover, forget, checkpoint } from '../services/vault'
 import { Native } from '../services/native'
-import { desktop, coreVersion, discardResult, saveVerified } from '../services/platform'
+import { desktop, core as coreInfo, discardResult, saveVerified } from '../services/platform'
 import { safeName, validPdf, currentPdf, LIMIT, download } from '../utils/files'
 import { Preferences } from '../settings/Preferences'
 import {
@@ -57,7 +57,8 @@ const Viewer = lazy(() => import('../viewer/Viewer').then((m) => ({ default: m.V
 const detached = desktop || new URLSearchParams(location.search).has('editor')
 const startReview = new URLSearchParams(location.search).has('review')
 const initialUrl = location.href
-const version = coreVersion()
+const releaseUrl = project + '/releases/download/' + coreInfo.release
+const coreInstaller = releaseUrl + '/Magnum-Sign-Core-Chrome-' + coreInfo.version + '-x64.msi'
 const selectedCert = () => useApp.getState().certs.find((c) => c.id === useApp.getState().selected)
 function edit(change: Parameters<typeof amend>[0]) {
   patch(change)
@@ -411,7 +412,7 @@ function App() {
             </button>
           </div>
         </header>
-        {error && (file || code !== 'VERSION') && (
+        {error && (file || !['VERSION', 'MISSING', 'FORBIDDEN'].includes(code)) && (
           <div className="alert" role="alert">
             <AlertTriangle size={16} />
             <div className="flex-1">
@@ -610,6 +611,11 @@ function App() {
                       {checking ? 'Detectando…' : 'Atualizar certificados'}
                     </button>
                   )}
+                  {!desktop && !online && !checking && !uncertain && (
+                    <button className="link" onClick={() => setModal('help')}>
+                      Corrigir conexão
+                    </button>
+                  )}
                   <button
                     className="icon"
                     title="Verificar assinaturas do documento"
@@ -653,17 +659,35 @@ function App() {
           </Dialog>
         )}
         {!desktop && modal === 'help' && (
-          <Dialog title="Instalar o componente" onClose={close}>
-            <p>O Magnum Sign Core conecta o Chrome aos certificados do Windows. Instale o componente {version} para Windows x64 e volte à extensão.</p>
-            <a className="primary mt-3" target="_blank" rel="noopener noreferrer"
-              href={project + '/releases/tag/v' + version}>
-              Ver instalador no GitHub <ArrowUpRight size={16} />
-            </a>
-            <p>Use o instalador correspondente à sua edição do Chrome. Se o Core já estiver instalado, confira a versão e a origem da extensão antes de reparar.</p>
+          <Dialog title="Conectar ao Core" onClose={close}>
+            {chrome.runtime.id !== coreInfo.extensionId ? (
+              <>
+                <p>Esta cópia usa outro identificador. Abra a extensão oficial da Chrome Web Store.</p>
+                <a className="primary mt-3" target="_blank" rel="noopener noreferrer"
+                  href={'https://chromewebstore.google.com/detail/' + coreInfo.extensionId}>
+                  Abrir na loja <ArrowUpRight size={16} />
+                </a>
+              </>
+            ) : (
+              <>
+                {link === 'forbidden' && (
+                  <p><strong>O Chrome negou o acesso.</strong> O Core experimental aceita apenas a extensão antiga. Uma política da organização também pode bloquear a conexão.</p>
+                )}
+                <p>Salve os PDFs e instale o Core {coreInfo.version} da loja com seu usuário do Windows. Ele substitui o Core experimental. O Desktop funciona separadamente.</p>
+                <a className="primary mt-3" target="_blank" rel="noopener noreferrer" href={coreInstaller}>
+                  Baixar Core {coreInfo.version} para Chrome · Windows x64 <ArrowUpRight size={16} />
+                </a>
+                <p>O instalador ainda não tem assinatura de código. Confira o{' '}
+                  <a className="underline" target="_blank" rel="noopener noreferrer" href={releaseUrl + '/SHA256SUMS.txt'}>SHA-256</a> antes de executar.
+                </p>
+                <p>Se o acesso continuar bloqueado, confira as políticas do Chrome com o administrador.</p>
+              </>
+            )}
             <button
               className="secondary mt-3"
               onClick={() => {
                 close()
+                clearError()
                 void connect()
               }}
             >

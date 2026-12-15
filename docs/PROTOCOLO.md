@@ -18,7 +18,7 @@ No Desktop, o WebView2 carrega o editor dos recursos incorporados. O canal aceit
 
 O Chrome verifica a origem declarada no manifesto e repassa a origem como primeiro argumento. No Windows, o caminho do executável pode ser relativo ao manifesto. O processo valida a origem literalmente e só aceita, como argumento adicional opcional, `--parent-window=` seguido do identificador decimal da janela. O argumento de origem isolado não comprova que um processo local foi iniciado pelo Chrome. A confirmação nativa independente é obrigatória antes da assinatura.
 
-Ao trocar a chave pública da extensão, alinhar ID, origem no manifesto nativo e constante `Origin` do host. O script de empacotamento verifica essa igualdade. O teste `VersionOfNativeHostMatchesExtensionManifest` também exige que a versão da extensão corresponda aos três primeiros componentes da versão do assembly. A versão do protocolo é independente da versão do produto.
+Ao trocar a chave pública da extensão, alinhar ID, origem no manifesto nativo e constante `Origin` do host. O script de empacotamento verifica essa igualdade. O teste `NativeHostMatchesExtensionContract` confere o ID derivado da chave e a versão nativa exigida em `apps/extension/core.json`. A extensão 0.2.1 exige o Core 0.2.0 da loja. O canal de detecção fecha após a listagem e pode ser reaberto uma única vez em caso de interrupção transitória. A assinatura nunca é repetida automaticamente. A versão do protocolo é independente da versão do produto.
 
 ## Canal e limites
 

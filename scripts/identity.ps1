@@ -29,7 +29,7 @@ try {
     if ($origins.Count -ne 1 -or !$oldKey -or $origins[0] -cnotmatch '^chrome-extension://[a-p]{32}/$') {throw 'A origem antiga não é única.'}
     $oldOrigin = $origins[0]
     $items = [ordered]@{}
-    foreach ($name in @($manifest,$rules,$hostFile,'docs/PROTOCOLO.md','docs/INICIO.txt')) {
+    foreach ($name in @($manifest,$rules,$hostFile,'apps/extension/core.json','docs/PROTOCOLO.md','docs/INICIO.txt')) {
         $path = (Resolve-Path -LiteralPath $name).Path
         $content = [IO.File]::ReadAllText($path)
         $from = if($name -eq $manifest){$oldKey}else{ $oldOrigin.Split('/')[2] }

@@ -4,7 +4,7 @@
   "short_name": "Magnum Sign",
   "description": "Assine e confira PDFs com certificados digitais do Windows. Posicione o selo e adicione assinaturas. Requer o Magnum Sign Core.",
   "homepage_url": "https://github.com/lucianumm/magnum-sign",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minimum_chrome_version": "140",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1oLq7HfmY5kYadOAHH9xQF807LQQrPRl5VOJoueDf9tX2zHxz0Qdp8co/s8nKzrOMMXJnNGolEitTwO11aBFY98mTcIFCiasQs/IRG8QaWbWZc0QMkNsWk3pX4HPV50RruPiYHBxkS5ENSaOJxSU7k4JdBIYijnW7W/QVfPbpogEK8IImygyCGuCQ0m18YuMQxKiJMRmbEyOnzML2LwobJfYNNU4+2atliQQHUnR3koXfB5QlGegx2IMnkwmQDWcMQ1o0vX4jO8HBB2M1zVB85f+zW3Q5YwFyeY+TWG3gCMZpcuyngNpauUVFVZZ9OSEWhqEdHLw7kzc6UTiUQXbiwIDAQAB",
   "icons": {

@@ -1,6 +1,7 @@
 // Chrome for Testing only. No Native Messaging installation is needed.
 // BrowserTranscriptTests creates the PDF bytes, CMS and server data in .NET.
 // This adapter replays that data and injects transport failures in this test only.
+import core from '../core.json' with { type: 'json' }
 import { chromium, expect } from '@playwright/test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -10,7 +11,7 @@ import { join, resolve } from 'node:path'
 const fixturePath = resolve(process.env.MAGNUM_FLOW_FIXTURE || '../../artifacts/fluxo.json')
 const fixture = JSON.parse(readFileSync(fixturePath, 'utf8').replace(/^\uFEFF/, ''))
 const dist = resolve(process.env.MAGNUM_FLOW_DIST || 'dist')
-const { key, version } = JSON.parse(readFileSync(join(dist, 'manifest.json'), 'utf8'))
+const { key } = JSON.parse(readFileSync(join(dist, 'manifest.json'), 'utf8'))
 const hash = (data) => createHash('sha256').update(data).digest('hex').toUpperCase()
 const id = hash(Buffer.from(key, 'base64'))
   .slice(0, 32)
@@ -19,7 +20,8 @@ const url = 'chrome-extension://' + id + '/index.html'
 const pdf = Buffer.from(fixture.input, 'base64')
 const expected = fixture.cases.approve.validatePdfSignature
 assert.equal(fixture.kind, 'magnum-test-only-v1')
-assert.equal(fixture.version.version, version, 'Regere a transcrição e a extensão com a mesma versão')
+assert.equal(fixture.version.version, core.version)
+assert.equal(id, core.extensionId)
 assert.equal(fixture.certificates[0].name, 'Teste efêmero')
 assert.equal(fixture.certificates[0].icpBrasil, false)
 assert.equal(hash(pdf), fixture.start.sha256)
@@ -305,7 +307,7 @@ async function run() {
     await loadDocument(editor)
     await review(editor).click()
     await approve(editor)
-    await expect(editor.getByRole('alert')).toBeVisible()
+    await expect(editor.getByRole('alert')).toContainText('Confira o documento antes de repetir')
     await expect(editor.locator('.finished')).toHaveCount(0)
     await expect(review(editor)).toBeDisabled()
     const previous = count('signPdf')

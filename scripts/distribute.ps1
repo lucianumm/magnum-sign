@@ -10,7 +10,7 @@ try {
     $release = (New-Item -ItemType Directory -Path $release -ErrorAction Stop).FullName
     $msi = Join-Path $stageDir 'instalador/MagnumSign-Core-x64.msi'
     $verified = Get-Content -LiteralPath "$stageDir/inspecao/inspecao.json" -Raw | ConvertFrom-Json
-    if (!$verified.payloadMatches -or $verified.sha256 -cne (Get-FileHash -LiteralPath $msi).Hash -or $verified.version -ne $v) {throw 'MSI não corresponde à inspeção'}
+    if (!$verified.payloadMatches -or $verified.sha256 -cne (Get-FileHash -LiteralPath $msi).Hash -or $verified.version -ne (Get-Content apps/extension/core.json -Raw | ConvertFrom-Json).version) {throw 'MSI não corresponde à inspeção'}
     Copy-Item -LiteralPath $msi -Destination $release
     Copy-Item -LiteralPath apps/extension/dist -Destination "$release/extensao" -Recurse
     Copy-Item -LiteralPath scripts/core.ps1,scripts/check-bundle.ps1 -Destination $release

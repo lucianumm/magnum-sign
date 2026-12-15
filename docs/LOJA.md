@@ -24,7 +24,7 @@ Abra um PDF do computador, arraste o arquivo para o Magnum Sign ou use um PDF di
 
 O processamento do PDF ocorre no computador. A consulta automática de certificados pode contatar as autoridades certificadoras. Com o carimbo de tempo opcional, o serviço escolhido recebe um resumo criptográfico. A extensão não pede sua chave privada ou PIN. O próprio provedor do certificado pode solicitar autenticação.
 
-Requer Google Chrome 140 ou posterior, Windows x64 e o Core da mesma versão da extensão. Aceita PDFs de até 32 MB. Para assinar, use um certificado compatível com as interfaces do Windows. Tokens e cartões podem exigir os drivers do fabricante. Arquivos protegidos ou com restrições de alteração podem impedir a assinatura.
+Requer Google Chrome 140 ou posterior, Windows x64 e o Magnum Sign Core 0.2.0 para a Chrome Web Store. Aceita PDFs de até 32 MB. Para assinar, use um certificado compatível com as interfaces do Windows. Tokens e cartões podem exigir os drivers do fabricante. Arquivos protegidos ou com restrições de alteração podem impedir a assinatura.
 
 O Magnum Sign é gratuito e de código aberto. A contribuição voluntária pela Stripe não desbloqueia recursos e é anônima para o público. A Stripe e a Lumen Axis podem identificar o doador. Não há vínculo institucional com o ITI. As telas usam dados fictícios.
 
@@ -50,7 +50,7 @@ A extensão manipula nomes e metadados de certificados, nome e conteúdo do PDF 
 
 ## Instruções de teste para o revisor
 
-Em Windows x64, instale o MSI da versão da loja publicado no lançamento correspondente em https://github.com/lucianumm/magnum-sign/releases . Confira a versão e a origem. Não há login do Magnum Sign. Abra a extensão, confirme a conexão e selecione um PDF de teste. Confira zoom, posição do selo e configurações. Para testar uma assinatura, use apenas um certificado de laboratório autorizado disponível no Windows. Revise, confirme no Windows, salve e verifique a cópia. É possível conferir e visualizar PDFs sem usar uma chave privada. Não envie credenciais nem documentos de terceiros.
+Em Windows x64, instale o Core 0.2.0 da loja disponível em https://github.com/lucianumm/magnum-sign/releases/download/v0.3.0/Magnum-Sign-Core-Chrome-0.2.0-x64.msi . Confira a versão e a origem. Não há login do Magnum Sign. Abra a extensão, confirme a conexão e selecione um PDF de teste. Confira zoom, posição do selo e configurações. Para testar uma assinatura, use apenas um certificado de laboratório autorizado disponível no Windows. Revise, confirme no Windows, salve e verifique a cópia. É possível conferir e visualizar PDFs sem usar uma chave privada. Não envie credenciais nem documentos de terceiros.
 
 ## Material gráfico
 

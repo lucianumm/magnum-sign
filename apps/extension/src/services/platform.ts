@@ -1,7 +1,6 @@
 // O modo é escolhido na compilação. O Chrome usa somente a API Native Messaging.
 export const desktop = import.meta.env.MODE === 'desktop'
-export const coreVersion = () =>
-  desktop ? import.meta.env.VITE_CORE_VERSION : chrome.runtime.getManifest().version
+export { default as core } from '../../core.json'
 
 export async function readPreference(key: 'history' | 'settings'): Promise<unknown> {
   if (!desktop) return (await chrome.storage.local.get(key))[key]

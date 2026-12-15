@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { coreVersion, desktop, openPort, type Port } from './platform'
+import { core, desktop, openPort, type Port } from './platform'
 import {
   certificate,
   prepared,
@@ -27,6 +27,20 @@ export class HostError extends Error {
     super(message)
   }
 }
+// Classify only known browser errors. Never forward arbitrary native diagnostics to the UI.
+export function connectionError(message = ''): HostError {
+  if (/forbidden|access (?:is )?denied|not allowed|proibido|acesso negado|não (?:é )?permitido/i.test(message))
+    return new HostError(
+      'O Chrome bloqueou o acesso ao Core. Confira a edição instalada e as políticas do navegador.',
+      'FORBIDDEN',
+    )
+  if (/not found|not registered|host is not installed|não encontrado|não registrado/i.test(message))
+    return new HostError('O Chrome não encontrou o Magnum Sign Core.', 'MISSING')
+  if (/failed to start|não foi possível iniciar/i.test(message))
+    return new HostError('O Core não iniciou. Verifique a instalação no Windows.', 'START_FAILED')
+  return new HostError('A conexão com o Core foi interrompida. Atualize os certificados.', 'DISCONNECTED')
+}
+
 export async function digest(bytes: Uint8Array) {
   return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes.slice().buffer))
     .toHex()
@@ -66,24 +80,17 @@ export class Native {
   onIdleDisconnect?: (error: HostError) => void
   private step = 0
   constructor() {
+    if (!desktop && chrome.runtime.id !== core.extensionId)
+      throw new HostError('Use a extensão oficial da Chrome Web Store.', 'EXTENSION_ID')
     try {
       this.port = openPort()
-    } catch {
-      throw new HostError(
-        'Não foi possível iniciar o componente de assinatura. Verifique a instalação.',
-        'DISCONNECTED',
-      )
+    } catch (error) {
+      throw connectionError(error instanceof Error ? error.message : '')
     }
     this.port.onDisconnect.addListener(() => {
-      const msg = desktop ? '' : chrome.runtime.lastError?.message || ''
+      const msg = desktop ? '' : chrome.runtime.lastError?.message
       if (this.closed) return
-      const missing = /not found|not registered|host is not installed/i.test(msg)
-      const error = new HostError(
-        missing
-          ? 'Componente de assinatura não encontrado'
-          : 'Conexão interrompida com o Magnum Sign Core. Verifique o resultado antes de tentar novamente.',
-        missing ? 'MISSING' : 'DISCONNECTED',
-      )
+      const error = connectionError(msg)
       const idle = !this.pending
       this.fail(error)
       if (idle) this.onIdleDisconnect?.(error)
@@ -129,7 +136,7 @@ export class Native {
         () =>
           this.fail(
             new HostError(
-              'Tempo esgotado. O resultado é desconhecido. Confira antes de repetir.',
+              'O Core não respondeu dentro do prazo.',
               'TIMEOUT',
             ),
           ),
@@ -161,8 +168,8 @@ export class Native {
       z.object({ version: z.string(), protocolVersion: z.literal(1) }),
       15000,
     )
-    if (v.version !== coreVersion())
-      throw new HostError(desktop ? 'Repare a instalação do Magnum Sign Desktop.' : 'Atualize o Magnum Sign Core e a extensão para a mesma versão.', 'VERSION')
+    if (v.version !== core.version)
+      throw new HostError(desktop ? 'Repare a instalação do Magnum Sign Desktop.' : 'Esta extensão requer o Core ' + core.version + ' da Chrome Web Store.', 'VERSION')
     return v.version
   }
   list() {

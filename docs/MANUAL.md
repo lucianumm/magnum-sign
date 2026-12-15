@@ -11,9 +11,17 @@ Escolha a edição conforme o lugar onde você abre os documentos. As duas usam 
 
 ## Extensão da Chrome Web Store
 
-1. Quando a [extensão](https://chromewebstore.google.com/detail/dkjhpbkpaheohnigmlkplbbgdpcjjamh) estiver disponível, adicione-a ao Chrome 140 ou posterior. Para a extensão 0.2.0 da loja, instale o [Core 0.2.0 para Chrome](https://github.com/lucianumm/magnum-sign/releases/download/v0.3.0/Magnum-Sign-Core-Chrome-0.2.0-x64.msi).
-2. Abra a extensão e confira **Conectado**. O Core da loja aceita apenas o ID `dkjhpbkpaheohnigmlkplbbgdpcjjamh`. A edição experimental com outra identificação deixará de conectar se você trocar o Core. Salve seus PDFs antes da troca.
-3. O Desktop e a extensão podem coexistir. O Desktop traz seu próprio Core interno e não registra o componente para o Chrome.
+1. Adicione o [Magnum Sign](https://chromewebstore.google.com/detail/dkjhpbkpaheohnigmlkplbbgdpcjjamh) ao Chrome 140 ou posterior. Em chrome://extensions, confira o ID da loja `dkjhpbkpaheohnigmlkplbbgdpcjjamh`. Se houver uma cópia experimental com outro ID, desative essa cópia.
+2. As versões 0.2.0 e 0.2.1 da loja usam o [Core 0.2.0 para Chrome no Windows x64](https://github.com/lucianumm/magnum-sign/releases/download/v0.3.0/Magnum-Sign-Core-Chrome-0.2.0-x64.msi). Se já usa esse MSI, mantenha-o. O Desktop 0.3.0 funciona separadamente.
+3. Para migrar do Core experimental, salve os PDFs e feche as janelas do Magnum Sign. Confira a procedência e o [SHA-256](https://github.com/lucianumm/magnum-sign/releases/download/v0.3.0/SHA256SUMS.txt). O MSI ainda não tem assinatura de código. Execute-o com seu usuário do Windows. A troca desativa a conexão da extensão experimental, inclusive quando o Core antigo também aparece como 0.2.0.
+4. Reabra a extensão e clique em **Atualizar** ou **Atualizar certificados**. Confira **Conectado**. A lista pode ficar sem seleção quando mais de um certificado está disponível. Escolha o titular correto.
+
+### Como resolver problemas de conexão
+
+- **Acesso ao Core bloqueado**. Abra **Corrigir conexão** e confira o ID e o pacote acima. Se a edição estiver correta, consulte o administrador sobre as políticas de Native Messaging. O botão de atualização sozinho não troca o Core.
+- **Core não encontrado ou incompatível**. Instale ou repare o MSI indicado. Em Configurações, abra **Sobre o Magnum Sign** para consultar as versões.
+- **Conectado e lista vazia**. Confira os certificados pessoais do Windows e, para um token, a conexão e o driver. Atualize a lista. O Core só abre o canal durante as operações. A detecção pode repetir uma consulta interrompida uma vez.
+- **Resultado de assinatura incerto**. Verifique o documento e a operação antes de tentar outra assinatura. A extensão não reenvia uma assinatura automaticamente.
 
 ## Carregamento manual para desenvolvimento
 
@@ -21,7 +29,7 @@ Escolha a edição conforme o lugar onde você abre os documentos. As duas usam 
 2. No Chrome 140 ou posterior, abra chrome://extensions e ative o modo do desenvolvedor para este ensaio. Clique em Carregar sem compactação e escolha a pasta extensao que contém manifest.json. Mantenha-a no mesmo local. Fixe o ícone à barra de ferramentas.
 3. Abra o Magnum Sign. Se aparecer Componente de assinatura não encontrado, verifique a instalação, o ID e as políticas corporativas do Chrome. Atualize a conexão com Verificar novamente. O botão Instalar componente abre as instruções e o link da versão no GitHub. Confira se o pacote é da mesma edição da extensão.
 4. Em caso de reparo, atualização ou remoção, feche as janelas do produto. Na pasta extraída, abra o PowerShell e execute `.\core.ps1 -Acao Reparar` ou `.\core.ps1 -Acao Remover`. O Windows também oferece remoção em Aplicativos instalados. Não altere a política de execução para rodar os scripts. Use o MSI e as opções do Windows se sua organização bloquear scripts.
-5. Ao atualizar, mantenha uma cópia da versão anterior. Instale o novo MSI e atualize a extensão para a mesma versão com o mesmo ID. Para excluir também as preferências e o histórico, remova a extensão no Chrome.
+5. Ao atualizar, mantenha uma cópia da versão anterior. Use o MSI compatível com a edição e o ID da extensão. Para excluir também as preferências e o histórico, remova a extensão no Chrome.
 
 ## Apoio opcional
 

@@ -12,7 +12,7 @@ import {
   type ViewState,
 } from '../types'
 export type State = {
-  link: 'checking' | 'missing' | 'found' | 'failed' | 'version' | 'ready'
+  link: 'checking' | 'missing' | 'forbidden' | 'found' | 'failed' | 'version' | 'ready'
   version: string
   certs: Certificate[]
   selected: string

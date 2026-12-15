@@ -1,7 +1,7 @@
 import { X, ShieldCheck, ShieldAlert, RefreshCw, ChevronDown, Fingerprint, ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useApp } from '../stores/app'
-import { desktop } from '../services/platform'
+import { core, desktop } from '../services/platform'
 import type { Certificate, Results } from '../types'
 export const date = (s: string) => new Date(s).toLocaleDateString('pt-BR')
 export const chain = {
@@ -206,17 +206,18 @@ export function CertArea({
           ) : link !== 'ready' ? (
             <>
               <strong>
-                {link === 'missing'
-                  ? 'Componente de assinatura não encontrado'
-                  : link === 'version'
-                    ? 'Componente desatualizado'
-                    : 'Sem conexão com o Core'}
+                {link === 'missing' ? 'Core não encontrado'
+                  : link === 'forbidden' ? 'Acesso ao Core bloqueado'
+                  : link === 'version' ? 'Versão do Core incompatível'
+                  : 'Falha ao consultar o Core'}
               </strong>
               <p>
-                {link === 'version' ? 'Atualize o Core para a versão ' + chrome.runtime.getManifest().version + ' da extensão.' : 'Instale o Core para usar seus certificados do Windows.'}
+                {link === 'forbidden'
+                  ? 'Confira a edição do Core e as políticas do Chrome.'
+                  : 'Use o Core ' + core.version + ' para a extensão da loja.'}
               </p>
               <button className="link" onClick={help}>
-                {link === 'version' ? 'Atualizar componente' : 'Instalar componente'} <ArrowUpRight size={12} />
+                {link === 'missing' ? 'Instalar componente' : 'Corrigir conexão'} <ArrowUpRight size={12} />
               </button>
               <span className="mx-2" aria-hidden="true">·</span>
               <a className="link" href="/licenses/manual.txt" target="_blank" rel="noreferrer">
